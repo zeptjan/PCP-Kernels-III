@@ -1,0 +1,78 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+F1.lean 2ccc7c53a1976ba8ec0eecbd6f2f5e44885d382c35b306370dc7de4903a3d8d0
+'Simulation.bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simulation.walks' depends on axioms: [propext]
+'Simulation.negativeF1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simulation.problem17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simulation.exactArcs' depends on axioms: [propext, Quot.sound]
+'Simulation.arcCount' depends on axioms: [propext]
+'Simulation.irreflexive' depends on axioms: [propext]
+Structure.lean e802d49ca613067f6cb3a26fe1ee4053d21fa5c2153c24253d1690543829f7f1
+'StructureAudit.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureAudit.tripleTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureAudit.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureAudit.missingLoops' depends on axioms: [propext, Classical.choice, Quot.sound]
+Model.lean 1212ab2d2dd15bf6782f382a67e8bde504e36338461b9a7db1b3c2b9bbf26c81
+Orders.lean 1c1ebf68aafdee97452f55562ab0048695855ff9410f84a1c070447512eb3a5b
+'ByPaths.unionSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ByPaths.compositionSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Positive.lean 353b67a100e9d0f5f35635d646a5842d7a2eaafc2d2ee04723bd7f035bafe815
+'ByPaths.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Encoding.lean 7d61f562b623a5eb92ee2b3b5f4a11aad9d93ba3c53376a724eb1167e1b4f7e3
+Gap.lean 51f5ff499e7b524e48d94f1b788c17c1f216c6d6879841f0b67a833f7c0aadb5
+'NoReturn.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Subdivision.lean d36faa456ae9959a7dfd8fe8b38530af915b10b543986738bc35c6f86600f042
+'Subdiv.strictBottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.lean b568febaafad7a78aa80ea9d7b123157eab1c9f0d9a14f004555bfda836247da
+'Six.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+Theorem15.lean d92e08952b501eb88c805349377e0d34d6335d986ea582f1e5acaa0e213183a3
+'ByPaths.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ByPaths.literalFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ByPaths.boundedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ByPaths.threePositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+SimulationLaw.lean dfba10ae3ebfba1e49a3b4714df61d6797d12c598d1356faf4bfdff0f483a354
+'ByPaths.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recognize.lean d6872876d19e139dea5f4385b608c0fa0dd997e286fa7855dda6b581ce680493
+'ByPaths.recognize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.lean e9f5de02fc06e66242fa31b6cf434c02bb408a2d941acc697f11caedc7d1d9ea
+'Dynamic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamic.negativeH3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstructions.lean 8eb344f56fa767b32ce28631c25f9841767eef726881b111251811fbbde9499d
+'Dynamic.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Classification.lean f863e92c529076957248ca8506299d76c1c81d3d6de55f685cc95abece9aff8c
+'Dynamic.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local.lean 3cd723088ecc9a70350f9b95219707efa1e3f382835baf8e583efbbaec6e77ca
+'Response.intact' depends on axioms: [propext]
+'Response.damaged' depends on axioms: [propext]
+'Response.frequencies' depends on axioms: [propext]
+'Response.closeCycle' depends on axioms: [propext]
+Bridge.lean 58d9210ee54e63da45e1c3e663fd2a722cb31e23a86dade4299b6b0f5c0af567
+'Deletion.dk_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.compareTable' depends on axioms: [propext, Quot.sound]
+'Deletion.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+Richardson.lean 38e569ba010cf31f990fec5b279e6f921c2651131c030463e910f2cd4e5f4db4
+'Deletion.richardson' depends on axioms: [propext, Classical.choice, Quot.sound]
+Survival.lean 049c56cf14b51a87988f823335e669b45891ecbc701273b56b973ce538e8ebe1
+'Deletion.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.allDeletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cycles.lean 053478a31b5a9677a8cf7d5ca40b71e233a80442810fcbb33ddfe2bbb97f51a2
+'Deletion.properRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.oddRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Subgraphs.lean 1413d7d198611c16458f20d2787f201ff22197c332876e0deebb73ec8f6e1b67
+'Deletion.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Criterion.lean d627137e8cb42a19e9bf0a6f4723eca56ec92b04f379b717048f7dbda9313e64
+'Deletion.exactCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Core.lean 33ce063dad24705ff70803c5fd85703f3afcc0c1eb1290bfe6e40fb27156be0c
+'Deletion.expansion' depends on axioms: [propext, Quot.sound]
+'Deletion.damagedCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repair.lean fdc3a6766859758c0757d404e4525e1af5a696f42f223fce24751146e6493f05
+'Repair.budgetIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fork.lean 323356880e201af05ef4f794b85c5d4c86b87b94e8cbe41f32fb648e5e187019
+'Fork.shape' depends on axioms: [propext, Quot.sound]
+'Fork.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Examples.lean a9ccacab94abac45e500d01450df39ca13a525d53d4c7830490eccee82d6d06e
+[283, 319, 341, 381, 433, 439, 471, 475, 505, 511]
+171 distinct named theorems. Axioms: ['Classical.choice', 'Quot.sound', 'propext']. Also 2 anonymous examples.

@@ -1,0 +1,13 @@
+Figure 4: all 16 types, 64 labelled relations, all 54 negative labelled cases checked.
+Missing-loop tests: passed.
+0 colours: 1 accepted of 1 reflexive patterns. Block and induced-triple tests agree.
+1 colours: 1 accepted of 1 reflexive patterns. Block and induced-triple tests agree.
+2 colours: 4 accepted of 4 reflexive patterns. Block and induced-triple tests agree.
+3 colours: 10 accepted of 64 reflexive patterns. Block and induced-triple tests agree.
+4 colours: 22 accepted of 4096 reflexive patterns. Block and induced-triple tests agree.
+5 colours: 46 accepted of 1048576 reflexive patterns. Block and induced-triple tests agree.
+Order 0: 1 ordered preorder pairs passed both positive algorithms.
+Order 1: 1 ordered preorder pairs passed both positive algorithms.
+Order 2: 16 ordered preorder pairs passed both positive algorithms.
+Order 3: 841 ordered preorder pairs passed both positive algorithms.
+Order 4: 126025 ordered preorder pairs passed both positive algorithms.

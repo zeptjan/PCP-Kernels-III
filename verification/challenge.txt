@@ -1,0 +1,34 @@
+Response ((1,), (1,)) masks 92 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 48, 49, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 61, 62, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 112, 113, 114, 115, 116, 117, 118, 120, 121, 122, 123, 124, 125, 126]
+Response ((0,), (0,)) masks 28 [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 55, 63, 96, 97, 104, 105, 106, 107, 108, 109, 110, 111]
+Response ((0, 1), (0,)) masks 7 [98, 99, 100, 101, 102, 103, 119]
+Response ((1,), (0,)) masks 1 [127]
+One-row deletions (bit,mask,local selections and outputs for q=0 and q=1)
+0 126 [(1, 1)] [(1, 1)]
+1 125 [(1, 1)] [(1, 1)]
+2 123 [(1, 1)] [(1, 1)]
+3 119 [(1, 1), (2, 1), (4, 1), (8, 0)] [(0, 0)]
+4 111 [(1, 0)] [(0, 0)]
+5 95 [(1, 1), (4, 1)] [(1, 1), (4, 1)]
+6 63 [(8, 0)] [(0, 0)]
+A.csv pairs, I, A, K 81 30 4005 0
+B.csv pairs, I, A, K 81 30 4005 0
+H1.csv pairs, I, A, K 27 40 427 0
+All two-block masks [] kernel multiplicity {1: 11664, 2: 2160, 3: 1944, 4: 316, 6: 180, 8: 20, 9: 81, 12: 18, 16: 1}
+All two-block masks [(0, 1)] kernel multiplicity {1: 12304, 2: 2064, 3: 1590, 4: 222, 5: 19, 6: 112, 7: 17, 8: 11, 9: 41, 12: 4}
+All two-block masks [(1, 0)] kernel multiplicity {1: 12304, 2: 2064, 3: 1590, 4: 222, 5: 19, 6: 112, 7: 17, 8: 11, 9: 41, 12: 4}
+All two-block masks [(0, 1), (1, 0)] kernel multiplicity {1: 12928, 2: 1981, 3: 1228, 4: 138, 5: 4, 6: 88, 7: 1, 9: 16}
+Random exact kernel family comparisons by (order, existence) {(3, False): 7, (3, True): 865, (4, False): 5, (4, True): 867, (5, False): 2, (5, True): 872, (6, False): 4, (6, True): 878}
+Triangle plus exit 0->3, mask at 3 98 kernels 1
+Triangle plus exit 0->3, mask at 3 0 kernels 1
+Triangle plus exit 0->3, mask at 3 127 kernels 1
+Triangle plus exit 0->3, mask at 3 111 kernels 0
+Triangle plus exit 0->3, mask at 3 8 kernels 1
+Triangle plus exit 0->3, mask at 3 112 kernels 1
+cycle 3 sink isolated 10 single deletions [1, 1, 1, 1, 1, 2, 1, 1]
+cycle 4 sink isolated 31 single deletions [1, 1, 1, 4, 1, 2, 1, 1]
+cycle 5 sink isolated 61 single deletions [1, 1, 1, 1, 1, 2, 1, 1]
+cycle 7 sink isolated 337 single deletions [1, 1, 1, 1, 1, 2, 1, 1]
+cycle 9 sink isolated 1810 single deletions [1, 1, 1, 1, 1, 2, 1, 1]
+fork order 9 arcs 18 max out-neighbours 3 pairs 45
+dynamic symmetric gap order 13 arcs 21 max out-neighbours 2 pairs 48
+PASS

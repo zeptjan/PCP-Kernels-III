@@ -1,0 +1,19 @@
+service	record_count	url
+OpenAlex	5	https://api.openalex.org/works?search=%22panchromatic+patterns+by+paths%22&per_page=100&select=id%2Cpublication_year%2Ctitle%2Cdoi%2Cabstract_inverted_index
+OpenAlex	4	https://api.openalex.org/works?search=%22dynamic+H-paths%22&per_page=100&select=id%2Cpublication_year%2Ctitle%2Cdoi%2Cabstract_inverted_index
+OpenAlex	10	https://api.openalex.org/works?search=%22panchromatic+patterns%22+%22kernels%22&per_page=100&select=id%2Cpublication_year%2Ctitle%2Cdoi%2Cabstract_inverted_index
+OpenAlex	9	https://api.openalex.org/works?search=%22kernels+by+paths%22+%22H-paths%22&per_page=100&select=id%2Cpublication_year%2Ctitle%2Cdoi%2Cabstract_inverted_index
+OpenAlex	37	https://api.openalex.org/works?search=%22directed+odd+cycle+transversal%22+%22kernels%22&per_page=100&select=id%2Cpublication_year%2Ctitle%2Cdoi%2Cabstract_inverted_index
+OpenAlex	10	https://api.openalex.org/works?search=%22kernel%22+%22odd+directed+cycles%22+%22hereditary%22&per_page=100&select=id%2Cpublication_year%2Ctitle%2Cdoi%2Cabstract_inverted_index
+OpenAlex	2	https://api.openalex.org/works?search=%22panchromatic%22+%22H-paths%22+%22counterexample%22&per_page=100&select=id%2Cpublication_year%2Ctitle%2Cdoi%2Cabstract_inverted_index
+arXiv	3	https://export.arxiv.org/api/query?search_query=all%3A%22panchromatic+patterns%22&max_results=100
+arXiv	1	https://export.arxiv.org/api/query?search_query=all%3A%22dynamic+H-paths%22&max_results=100
+arXiv	0	https://export.arxiv.org/api/query?search_query=all%3A%22kernels+by+H-paths%22&max_results=100
+OpenAlex	6	https://api.openalex.org/works?filter=cites:W2922552132&per_page=100
+OpenAlex	4	https://api.openalex.org/works?filter=cites:W2943911140&per_page=100
+OpenAlex	1	https://api.openalex.org/works/https://doi.org/10.7151/dmgt.2459
+OpenAlex	1	https://api.openalex.org/works/https://doi.org/10.1016/j.dam.2019.04.020
+Crossref	1	https://api.crossref.org/works/10.1007/s00373-024-02868-4
+Crossref	1	https://api.crossref.org/works/10.1016/j.tcs.2026.116247
+Semantic Scholar	5	https://api.semanticscholar.org/graph/v1/paper/DOI:10.7151/dmgt.2459?fields=title,citations.title,citations.year,citations.externalIds
+Semantic Scholar	2	https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.dam.2019.04.020?fields=title,citations.title,citations.year,citations.externalIds

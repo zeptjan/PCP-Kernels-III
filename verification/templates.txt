@@ -1,0 +1,17 @@
+A 13 vertices 21 arcs 81 pairs, no kernels
+B 13 vertices 24 arcs 81 pairs, no kernels
+2 3 vertices 3 arcs 3 pairs, no kernels
+New fork 7 vertices 10 arcs 17 pairs, no kernels
+4.0 13 vertices 18 arcs 48 pairs, no kernels
+4.1 13 vertices 18 arcs 48 pairs, no kernels
+4.2 13 vertices 18 arcs 48 pairs, no kernels
+4.3 13 vertices 18 arcs 48 pairs, no kernels
+1.0 7 vertices 9 arcs 12 pairs, no kernels
+1.1 7 vertices 9 arcs 12 pairs, no kernels
+1.2 7 vertices 9 arcs 12 pairs, no kernels
+1.3 7 vertices 9 arcs 12 pairs, no kernels
+1.4 7 vertices 9 arcs 12 pairs, no kernels
+1.5 7 vertices 9 arcs 12 pairs, no kernels
+1.6 7 vertices 9 arcs 12 pairs, no kernels
+1.7 7 vertices 9 arcs 12 pairs, no kernels
+64 reflexive triples, 10 positive tables and 54 covered by the obstructions

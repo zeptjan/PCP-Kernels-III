@@ -1,0 +1,172 @@
+theorem	module	line	axioms
+Simulation.f1turns	F1.lean	46	propext
+Simulation.shape	F1.lean	65	propext
+Simulation.uniqueColour	F1.lean	68	
+Simulation.oriented	F1.lean	72	
+Simulation.startMem	F1.lean	77	propext
+Simulation.sink	F1.lean	80	
+Simulation.wSink	F1.lean	86	propext
+Simulation.uSink	F1.lean	89	propext
+Simulation.vSink	F1.lean	93	propext
+Simulation.across	F1.lean	98	propext
+Simulation.endpoints	F1.lean	107	propext
+Simulation.portSink	F1.lean	166	Quot.sound, propext
+Simulation.portIff	F1.lean	171	Quot.sound, propext
+Simulation.forced	F1.lean	188	Classical.choice, Quot.sound, propext
+Simulation.recover	F1.lean	193	Classical.choice, Quot.sound, propext
+Simulation.liftIff	F1.lean	205	Quot.sound, propext
+Simulation.project	F1.lean	238	Classical.choice, Quot.sound, propext
+Simulation.bijection	F1.lean	244	Classical.choice, Quot.sound, propext
+Simulation.walks	F1.lean	256	propext
+Simulation.triLoopless	F1.lean	274	propext
+Simulation.noOrdinary	F1.lean	276	Classical.choice, Quot.sound, propext
+Simulation.completeList	F1.lean	294	Quot.sound, propext
+Simulation.counterexample	F1.lean	300	Classical.choice, Quot.sound, propext
+Simulation.negativeF1	F1.lean	313	Classical.choice, Quot.sound, propext
+Simulation.irreflexive	F1.lean	328	propext
+Simulation.arcCount	F1.lean	344	propext
+Simulation.exactArcs	F1.lean	347	Quot.sound, propext
+Simulation.problem17	F1.lean	383	Classical.choice, Quot.sound, propext
+StructureAudit.localOfBlocks	Structure.lean	24	Classical.choice, Quot.sound, propext
+StructureAudit.blocksOfLocal	Structure.lean	41	Classical.choice, Quot.sound, propext
+StructureAudit.criterion	Structure.lean	67	Classical.choice, Quot.sound, propext
+StructureAudit.tripleTest	Structure.lean	71	Classical.choice, Quot.sound, propext
+StructureAudit.correction	Structure.lean	88	Classical.choice, Quot.sound, propext
+StructureAudit.missingLoops	Structure.lean	100	Classical.choice, Quot.sound, propext
+ByPaths.restrictTest	Model.lean	45	
+ByPaths.irreflexive	Model.lean	50	propext
+ByPaths.smaller	Orders.lean	24	Classical.choice, Quot.sound, propext
+ByPaths.minimalValue	Orders.lean	44	Classical.choice, Quot.sound, propext
+ByPaths.terminal	Orders.lean	63	Classical.choice, Quot.sound, propext
+ByPaths.unionSolution	Orders.lean	75	Classical.choice, Quot.sound, propext
+ByPaths.compositionSolution	Orders.lean	125	Classical.choice, Quot.sound, propext
+ByPaths.suffix	Positive.lean	9	propext
+ByPaths.shorten	Positive.lean	29	Classical.choice, Quot.sound, propext
+ByPaths.monoPre	Positive.lean	49	
+ByPaths.pureTail	Positive.lean	60	
+ByPaths.seqRun	Positive.lean	71	Classical.choice, Quot.sound, propext
+ByPaths.fromRun	Positive.lean	89	Classical.choice, Quot.sound, propext
+ByPaths.prefixRun	Positive.lean	108	
+ByPaths.toRun	Positive.lean	122	Quot.sound, propext
+ByPaths.reachIff	Positive.lean	141	Classical.choice, Quot.sound, propext
+ByPaths.sufficient	Positive.lean	157	Classical.choice, Quot.sound, propext
+ByPaths.Cert.runMap	Encoding.lean	14	
+ByPaths.Cert.reachMap	Encoding.lean	38	
+ByPaths.Cert.kernelMap	Encoding.lean	47	
+ByPaths.Cert.smallPaint	Encoding.lean	67	Quot.sound, propext
+ByPaths.Cert.tested	Encoding.lean	82	Quot.sound, propext
+ByPaths.Cert.returnTemplate	Encoding.lean	87	Quot.sound, propext
+ByPaths.Cert.closeTurn	Encoding.lean	92	Classical.choice, Quot.sound, propext
+ByPaths.Cert.triTemplate	Encoding.lean	103	Quot.sound, propext
+ByPaths.Cert.cycleTurn	Encoding.lean	112	Classical.choice, Quot.sound, propext
+ByPaths.Cert.loops	Encoding.lean	142	Classical.choice, Quot.sound, propext
+NoReturn.endpoints	Gap.lean	24	propext
+NoReturn.across	Gap.lean	52	propext
+NoReturn.sinkFree	Gap.lean	65	
+NoReturn.xPath	Gap.lean	71	propext
+NoReturn.wPath	Gap.lean	73	propext
+NoReturn.recover	Gap.lean	76	Classical.choice, Quot.sound, propext
+NoReturn.liftIff	Gap.lean	91	propext
+NoReturn.template	Gap.lean	125	Quot.sound, propext
+NoReturn.transitive	Gap.lean	140	Classical.choice, Quot.sound, propext
+Subdiv.template	Subdivision.lean	18	Quot.sound, propext
+Subdiv.obstruction	Subdivision.lean	32	Classical.choice, Quot.sound, propext
+Subdiv.strictBottom	Subdivision.lean	67	Classical.choice, Quot.sound, propext
+Six.template	Six.lean	15	Quot.sound, propext
+Six.afterRim	Six.lean	46	propext
+Six.endpoints	Six.lean	55	propext
+Six.next	Six.lean	74	Quot.sound, propext
+Six.obstruction	Six.lean	85	Classical.choice, Quot.sound, propext
+Six.fork	Six.lean	100	Classical.choice, Quot.sound, propext
+ByPaths.pairFromEdge	Theorem15.lean	11	Classical.choice, Quot.sound, propext
+ByPaths.smallLocal	Theorem15.lean	25	Classical.choice, Quot.sound, propext
+ByPaths.classification	Theorem15.lean	37	Classical.choice, Quot.sound, propext
+ByPaths.preorderCriterion	Theorem15.lean	40	Classical.choice, Quot.sound, propext
+ByPaths.repairedStatement	Theorem15.lean	43	Classical.choice, Quot.sound, propext
+ByPaths.literalFailure	Theorem15.lean	47	Classical.choice, Quot.sound, propext
+ByPaths.finiteTest	Theorem15.lean	51	Classical.choice, Quot.sound, propext
+ByPaths.boundedWitness	Theorem15.lean	54	Classical.choice, Quot.sound, propext
+ByPaths.threePositions	Theorem15.lean	63	Classical.choice, Quot.sound, propext
+ByPaths.fromReturn	SimulationLaw.lean	17	Classical.choice, Quot.sound, propext
+ByPaths.fromGap	SimulationLaw.lean	27	Classical.choice, Quot.sound, propext
+ByPaths.simulation	SimulationLaw.lean	42	Classical.choice, Quot.sound, propext
+ByPaths.recognize_iff	Recognize.lean	12	Classical.choice, Quot.sound, propext
+Dynamic.paintEq	Dynamic.lean	38	Quot.sound, propext
+Dynamic.runIff	Dynamic.lean	47	Quot.sound, propext
+Dynamic.pathIff	Dynamic.lean	78	Quot.sound, propext
+Dynamic.kernelIff	Dynamic.lean	88	Quot.sound, propext
+Dynamic.hasColour	Dynamic.lean	108	Quot.sound, propext
+Dynamic.directed	Dynamic.lean	114	Classical.choice, Quot.sound, propext
+Dynamic.transfer	Dynamic.lean	128	Classical.choice, Quot.sound, propext
+Dynamic.noDirected	Dynamic.lean	134	Classical.choice, Quot.sound, propext
+Dynamic.negativeH3	Dynamic.lean	143	Classical.choice, Quot.sound, propext
+Dynamic.allLoops	Obstructions.lean	7	Classical.choice, Quot.sound, propext
+Dynamic.Gap.law	Obstructions.lean	47	Classical.choice, Quot.sound, propext
+Dynamic.Gap.endpoints	Obstructions.lean	60	propext
+Dynamic.Gap.obstruction	Obstructions.lean	88	Classical.choice, Quot.sound, propext
+Dynamic.Gap.noGap	Obstructions.lean	119	Classical.choice, Quot.sound, propext
+Dynamic.necessary	Obstructions.lean	131	Classical.choice, Quot.sound, propext
+Dynamic.reset	Classification.lean	9	
+Dynamic.suffixPath	Classification.lean	14	propext
+Dynamic.prependJ	Classification.lean	26	Classical.choice, Quot.sound, propext
+Dynamic.transJ	Classification.lean	37	Classical.choice, Quot.sound, propext
+Dynamic.representatives	Classification.lean	48	Classical.choice, Quot.sound, propext
+Dynamic.sufficient	Classification.lean	77	Classical.choice, Quot.sound, propext
+Dynamic.classification	Classification.lean	96	Classical.choice, Quot.sound, propext
+Response.intact	Local.lean	37	propext
+Response.damaged	Local.lean	38	propext
+Response.frequencies	Local.lean	50	propext
+Response.traverse	Local.lean	59	propext
+Response.closeCycle	Local.lean	69	propext
+Deletion.unroll	Bridge.lean	29	Classical.choice, Quot.sound, propext
+Deletion.start	Bridge.lean	55	Classical.choice, Quot.sound, propext
+Deletion.ma	Bridge.lean	63	Classical.choice, Quot.sound, propext
+Deletion.mw	Bridge.lean	74	Classical.choice, Quot.sound, propext
+Deletion.mv	Bridge.lean	88	Classical.choice, Quot.sound, propext
+Deletion.mu	Bridge.lean	102	Classical.choice, Quot.sound, propext
+Deletion.ms	Bridge.lean	116	Classical.choice, Quot.sound, propext
+Deletion.exitTerm	Bridge.lean	124	Classical.choice, Quot.sound, propext
+Deletion.outU	Bridge.lean	138	Classical.choice, Quot.sound, propext
+Deletion.outUG	Bridge.lean	160	Classical.choice, Quot.sound, propext
+Deletion.hitA	Bridge.lean	178	Classical.choice, Quot.sound, propext
+Deletion.hitW	Bridge.lean	191	Classical.choice, Quot.sound, propext
+Deletion.hitV	Bridge.lean	203	Classical.choice, Quot.sound, propext
+Deletion.hitU	Bridge.lean	217	Classical.choice, Quot.sound, propext
+Deletion.dk_iff	Bridge.lean	245	Classical.choice, Quot.sound, propext
+Deletion.represent	Bridge.lean	279	Classical.choice, Quot.sound, propext
+Deletion.compareTable	Bridge.lean	308	Quot.sound, propext
+Deletion.global	Bridge.lean	311	Classical.choice, Quot.sound, propext
+Deletion.evenTrans	Richardson.lean	13	
+Deletion.inheritOdd	Richardson.lean	18	
+Deletion.seed	Richardson.lean	27	Classical.choice, Quot.sound, propext
+Deletion.richardson	Richardson.lean	64	Classical.choice, Quot.sound, propext
+Deletion.toBits	Survival.lean	7	Quot.sound, propext
+Deletion.intactIff	Survival.lean	11	Classical.choice, Quot.sound, propext
+Deletion.pin	Survival.lean	17	Classical.choice, Quot.sound, propext
+Deletion.survives	Survival.lean	29	Classical.choice, Quot.sound, propext
+Deletion.allDeletions	Survival.lean	59	Classical.choice, Quot.sound, propext
+Deletion.ringFree	Cycles.lean	10	Quot.sound, propext
+Deletion.incNoOdd	Cycles.lean	15	
+Deletion.properRing	Cycles.lean	25	Classical.choice, Quot.sound, propext
+Deletion.oddRing	Cycles.lean	46	Classical.choice, Quot.sound, propext
+Deletion.pack	Subgraphs.lean	8	Classical.choice, Quot.sound, propext
+Deletion.unpack	Subgraphs.lean	27	Classical.choice, Quot.sound, propext
+Deletion.hereditary	Subgraphs.lean	49	Classical.choice, Quot.sound, propext
+Deletion.critical	Subgraphs.lean	54	Classical.choice, Quot.sound, propext
+Deletion.noCycle	Criterion.lean	7	Classical.choice, Quot.sound, propext
+Deletion.shortenTour	Criterion.lean	40	Classical.choice, Quot.sound, propext
+Deletion.evenSeq	Criterion.lean	87	Quot.sound, propext
+Deletion.exactCriterion	Criterion.lean	102	Classical.choice, Quot.sound, propext
+Deletion.below	Core.lean	6	Classical.choice, Quot.sound, propext
+Deletion.intactMono	Core.lean	22	Quot.sound, propext
+Deletion.damagedCriterion	Core.lean	42	Classical.choice, Quot.sound, propext
+Deletion.expansion	Core.lean	91	Quot.sound, propext
+Repair.charge	Repair.lean	33	Classical.choice, Quot.sound, propext
+Repair.disable	Repair.lean	65	Classical.choice, Quot.sound, propext
+Repair.budgetIff	Repair.lean	82	Classical.choice, Quot.sound, propext
+Fork.shape	Fork.lean	26	Quot.sound, propext
+Fork.one	Fork.lean	61	propext
+Fork.stop	Fork.lean	66	propext
+Fork.inside	Fork.lean	75	propext
+Fork.outside	Fork.lean	88	propext
+Fork.obstruction	Fork.lean	97	Classical.choice, Quot.sound, propext

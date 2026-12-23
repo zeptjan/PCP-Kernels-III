@@ -1,0 +1,7 @@
+A kernel-free mask 2097151
+A total 2097152 found and checked 2097151 kernel-free 1
+Full graph: pairs 81 independent 30 absorbent 4005 kernels 0
+B kernel-free mask 16777215
+B total 16777216 found and checked 16777215 kernel-free 1
+Full graph: pairs 81 independent 30 absorbent 4005 kernels 0
+Identical full reachability relations

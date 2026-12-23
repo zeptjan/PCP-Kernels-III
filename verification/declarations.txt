@@ -1,0 +1,591 @@
+Simulation.f1turns : Simulation.Turns Stretch.Applications.F1
+'Simulation.f1turns' depends on axioms: [propext]
+Simulation.shape {X : Type} {D : X → X → Prop} {x y : Simulation.Node X} {c : Nat} (e : Simulation.Edge D x y c) :
+  x ≠ y ∧ c < 3
+'Simulation.shape' depends on axioms: [propext]
+Simulation.uniqueColour {X : Type} {D : X → X → Prop} {x y : Simulation.Node X} {c d : Nat}
+  (e : Simulation.Edge D x y c) (f : Simulation.Edge D x y d) : c = d
+'Simulation.uniqueColour' does not depend on any axioms
+Simulation.oriented {X : Type} {D : X → X → Prop} (hd : Simulation.Loopless D) {x y : Simulation.Node X} {c d : Nat}
+  (e : Simulation.Edge D x y c) : ¬Simulation.Edge D y x d
+'Simulation.oriented' does not depend on any axioms
+Simulation.startMem {X : Type} {D : X → X → Prop} {R : Stretch.Rule} {x y : Simulation.Node X} {p q : Option Nat}
+  {xs : List (Simulation.Node X)} (r : Stretch.Run (Simulation.Edge D) R p x xs y q) : x ∈ xs ++ [y]
+'Simulation.startMem' depends on axioms: [propext]
+Simulation.sink {X : Type} {D : X → X → Prop} {R : Stretch.Rule} {y : Simulation.Node X} :
+  ¬Stretch.Reach (Simulation.Edge D) R Simulation.Node.s y
+'Simulation.sink' does not depend on any axioms
+Simulation.wSink {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (i : X) :
+  Stretch.Reach (Simulation.Edge D) R (Simulation.Node.w i) Simulation.Node.s
+'Simulation.wSink' depends on axioms: [propext]
+Simulation.uSink {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (t : Simulation.Turns R) (i : X) :
+  Stretch.Reach (Simulation.Edge D) R (Simulation.Node.u i) Simulation.Node.s
+'Simulation.uSink' depends on axioms: [propext]
+Simulation.vSink {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (t : Simulation.Turns R) (i : X) :
+  Stretch.Reach (Simulation.Edge D) R (Simulation.Node.v i) Simulation.Node.s
+'Simulation.vSink' depends on axioms: [propext]
+Simulation.across {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (t : Simulation.Turns R) (hd : Simulation.Loopless D)
+  {i j : X} (d : D i j) : Stretch.Reach (Simulation.Edge D) R (Simulation.Node.a i) (Simulation.Node.a j)
+'Simulation.across' depends on axioms: [propext]
+Simulation.endpoints {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (t : Simulation.Turns R) {i : X}
+  {y : Simulation.Node X} (p : Stretch.Reach (Simulation.Edge D) R (Simulation.Node.a i) y) :
+  y = Simulation.Node.w i ∨
+    y = Simulation.Node.v i ∨
+      y = Simulation.Node.u i ∨
+        ∃ j, D i j ∧ (y = Simulation.Node.v j ∨ y = Simulation.Node.a j ∨ y = Simulation.Node.w j)
+'Simulation.endpoints' depends on axioms: [propext]
+Simulation.portSink {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (t : Simulation.Turns R) (i : X) :
+  ¬Stretch.Reach (Simulation.Edge D) R (Simulation.Node.a i) Simulation.Node.s
+'Simulation.portSink' depends on axioms: [propext, Quot.sound]
+Simulation.portIff {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (t : Simulation.Turns R)
+  (hd : Simulation.Loopless D) (i j : X) :
+  Stretch.Reach (Simulation.Edge D) R (Simulation.Node.a i) (Simulation.Node.a j) ↔ D i j
+'Simulation.portIff' depends on axioms: [propext, Quot.sound]
+Simulation.forced {X : Type} {D : X → X → Prop} {R : Stretch.Rule} {L : Simulation.Node X → Prop}
+  (k : Stretch.Kernel (Simulation.Edge D) R L) : L Simulation.Node.s
+'Simulation.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simulation.recover {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (t : Simulation.Turns R)
+  {L : Simulation.Node X → Prop} (k : Stretch.Kernel (Simulation.Edge D) R L) : Simulation.lift (Simulation.trace L) = L
+'Simulation.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simulation.liftIff {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (t : Simulation.Turns R)
+  (hd : Simulation.Loopless D) (K : X → Prop) :
+  Stretch.Kernel (Simulation.Edge D) R (Simulation.lift K) ↔ Simulation.Ordinary D K
+'Simulation.liftIff' depends on axioms: [propext, Quot.sound]
+Simulation.project {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (t : Simulation.Turns R)
+  (hd : Simulation.Loopless D) {L : Simulation.Node X → Prop} (k : Stretch.Kernel (Simulation.Edge D) R L) :
+  Simulation.Ordinary D (Simulation.trace L)
+'Simulation.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simulation.bijection {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (t : Simulation.Turns R)
+  (hd : Simulation.Loopless D) :
+  (∀ (K : X → Prop), Simulation.Ordinary D K → Stretch.Kernel (Simulation.Edge D) R (Simulation.lift K)) ∧
+    (∀ (L : Simulation.Node X → Prop),
+        Stretch.Kernel (Simulation.Edge D) R L → Simulation.Ordinary D (Simulation.trace L)) ∧
+      (∀ (K : X → Prop), Simulation.trace (Simulation.lift K) = K) ∧
+        ∀ (L : Simulation.Node X → Prop),
+          Stretch.Kernel (Simulation.Edge D) R L → Simulation.lift (Simulation.trace L) = L
+'Simulation.bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simulation.walks {X : Type} {R : Stretch.Rule} (t : Simulation.Turns R) (D : X → X → Prop) (x : Simulation.Node X) :
+  x ≠ Simulation.Node.s → Simulation.Walk (Simulation.Edge D) R x Simulation.Node.s
+'Simulation.walks' depends on axioms: [propext]
+Simulation.triLoopless : Simulation.Loopless Simulation.triangle
+'Simulation.triLoopless' depends on axioms: [propext]
+Simulation.noOrdinary (K : Fin 3 → Prop) : ¬Simulation.Ordinary Simulation.triangle K
+'Simulation.noOrdinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simulation.completeList :
+  Simulation.vertices.length = 13 ∧ Simulation.vertices.Nodup ∧ ∀ (x : Simulation.Node (Fin 3)), x ∈ Simulation.vertices
+'Simulation.completeList' depends on axioms: [propext, Quot.sound]
+Simulation.counterexample {R : Stretch.Rule} (t : Simulation.Turns R) :
+  ¬∃ L, Stretch.Kernel (Simulation.Edge Simulation.triangle) R L
+'Simulation.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simulation.negativeF1 : ¬Simulation.UniversalOriented Stretch.Applications.F1
+'Simulation.negativeF1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simulation.irreflexive {X : Type} (G : Stretch.Graph X) (R : Stretch.Rule) (x : X) : ¬Stretch.Reach G R x x
+'Simulation.irreflexive' depends on axioms: [propext]
+Simulation.arcCount : Simulation.arcs.length = 21 ∧ Simulation.arcs.Nodup
+'Simulation.arcCount' depends on axioms: [propext]
+Simulation.exactArcs (x y : Simulation.Node (Fin 3)) (c : Nat) :
+  (x, y, c) ∈ Simulation.arcs ↔ Simulation.Edge Simulation.triangle x y c
+'Simulation.exactArcs' depends on axioms: [propext, Quot.sound]
+Simulation.problem17 : ¬Simulation.Panchromatic3 Stretch.Applications.F1
+'Simulation.problem17' depends on axioms: [propext, Classical.choice, Quot.sound]
+StructureAudit.localOfBlocks {C : Type} {H : C → C → Prop} (h : StructureAudit.Blocks H) : StructureAudit.Local H
+'StructureAudit.localOfBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+StructureAudit.blocksOfLocal {C : Type} {H : C → C → Prop} (h : StructureAudit.Local H) : StructureAudit.Blocks H
+'StructureAudit.blocksOfLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+StructureAudit.criterion {C : Type} (H : C → C → Prop) : StructureAudit.Blocks H ↔ StructureAudit.Local H
+'StructureAudit.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+StructureAudit.tripleTest {C : Type} (H : C → C → Prop) :
+  StructureAudit.Blocks H ↔ ∀ (t : Fin 3 → C), StructureAudit.Blocks fun i j => H (t i) (t j)
+'StructureAudit.tripleTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+StructureAudit.correction {C : Type} (H : C → C → Prop) :
+  StructureAudit.Blocks H ↔ (∀ (x : C), H x x) ∧ StructureAudit.OffDiagonal H
+'StructureAudit.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+StructureAudit.missingLoops :
+  (StructureAudit.OffDiagonal fun x x_1 => False) ∧ ¬StructureAudit.Blocks fun x x_1 => False
+'StructureAudit.missingLoops' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.restrictTest {C : Type} {H : ByPaths.Rel C} (u : ByPaths.Universal H) : ByPaths.SmallTest H
+'ByPaths.restrictTest' does not depend on any axioms
+ByPaths.irreflexive {V C : Type} {E : ByPaths.Host V C} {H : ByPaths.Rel C} {x : V} : ¬ByPaths.Reach E H x x
+'ByPaths.irreflexive' depends on axioms: [propext]
+ByPaths.smaller {V : Type} {l : List V} (allv : ∀ (x : V), x ∈ l) {A B : V → Prop} (sub : ∀ (x : V), A x → B x) (t : V)
+  (bt : B t) (at' : ¬A t) : ByPaths.sizeOfSet l A < ByPaths.sizeOfSet l B
+'ByPaths.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.minimalValue {V : Type} (f : V → Nat) (A : V → Prop) (ex : ∃ x, A x) : ∃ x, A x ∧ ∀ (y : V), A y → f x ≤ f y
+'ByPaths.minimalValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.terminal {V : Type} {P : ByPaths.Rel V} {l : List V} (p : ByPaths.Pre P) (allv : ∀ (x : V), x ∈ l)
+  (A : V → Prop) (ex : ∃ x, A x) : ∃ x, A x ∧ ∀ (y : V), A y → P x y → P y x
+'ByPaths.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.unionSolution {V : Type} {P Q : ByPaths.Rel V} {l : List V} (p : ByPaths.Pre P) (q : ByPaths.Pre Q)
+  (allv : ∀ (x : V), x ∈ l) : ∃ S, ByPaths.Solution (ByPaths.Join P Q) (fun x => True) S
+'ByPaths.unionSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.compositionSolution {V : Type} {P Q : ByPaths.Rel V} {l : List V} (p : ByPaths.Pre P) (q : ByPaths.Pre Q)
+  (allv : ∀ (x : V), x ∈ l) : ∃ S, ByPaths.Solution (ByPaths.SeqR P Q) (fun x => True) S
+'ByPaths.compositionSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.suffix {V C : Type} {E : ByPaths.Host V C} {H : ByPaths.Rel C} (tr : ∀ (a b c : C), H a b → H b c → H a c)
+  {p : Option C} {x : V} {xs : List V} {z : V} (r : ByPaths.Run E H p x xs z) (n : (xs ++ [z]).Nodup) {u : V}
+  (hu : u ∈ xs ++ [z]) {q : Option C} (weak : ∀ (c : C), ByPaths.Allowed H p c → ByPaths.Allowed H q c) :
+  ByPaths.Simple E H q u z
+'ByPaths.suffix' depends on axioms: [propext]
+ByPaths.shorten {V C : Type} {E : ByPaths.Host V C} {H : ByPaths.Rel C} (tr : ∀ (a b c : C), H a b → H b c → H a c)
+  {p : Option C} {x : V} {xs : List V} {z : V} (r : ByPaths.Run E H p x xs z) : ByPaths.Simple E H p x z
+'ByPaths.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.monoPre {V C : Type} (E : ByPaths.Host V C) (f : C → Bool) (i : Bool) : ByPaths.Pre (ByPaths.Mono E f i)
+'ByPaths.monoPre' does not depend on any axioms
+ByPaths.pureTail {V C : Type} {E : ByPaths.Host V C} {H : ByPaths.Rel C} {f : C → Bool} {i : Bool} {a : C} {x : V}
+  {xs : List V} {z : V} (r : ByPaths.Run E H (some a) x xs z) (lock : ∀ (b c : C), f b = i → H b c → f c = i)
+  (fa : f a = i) : ByPaths.Mono E f i x z
+'ByPaths.pureTail' does not depend on any axioms
+ByPaths.seqRun {V C : Type} {E : ByPaths.Host V C} {H : ByPaths.Rel C} {f : C → Bool}
+  (law : ∀ (a b : C), H a b ↔ StructureAudit.Turn true (f a) (f b)) {p : Option C} {x : V} {xs : List V} {z : V}
+  (r : ByPaths.Run E H p x xs z) : ByPaths.SeqR (ByPaths.Mono E f false) (ByPaths.Mono E f true) x z
+'ByPaths.seqRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.fromRun {V C : Type} {E : ByPaths.Host V C} {H : ByPaths.Rel C} {f : C → Bool} {d : Bool}
+  (law : ∀ (a b : C), H a b ↔ StructureAudit.Turn d (f a) (f b)) {x : V} {xs : List V} {z : V}
+  (r : ByPaths.Run E H none x xs z) : ByPaths.Both E f d x z
+'ByPaths.fromRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.prefixRun {V C : Type} {E : ByPaths.Host V C} {H : ByPaths.Rel C} {f : C → Bool} {d i : Bool}
+  (law : ∀ (a b : C), H a b ↔ StructureAudit.Turn d (f a) (f b)) {x y z : V} (t : ByPaths.Mono E f i x y)
+  (rest : ∀ (p : Option C), ByPaths.Ready f d p i → ∃ xs, ByPaths.Run E H p y xs z) (p : Option C)
+  (hp : ByPaths.Ready f d p i) : ∃ xs, ByPaths.Run E H p x xs z
+'ByPaths.prefixRun' does not depend on any axioms
+ByPaths.toRun {V C : Type} {E : ByPaths.Host V C} {H : ByPaths.Rel C} {f : C → Bool} {d : Bool}
+  (law : ∀ (a b : C), H a b ↔ StructureAudit.Turn d (f a) (f b)) {x z : V} (t : ByPaths.Both E f d x z) :
+  ∃ xs, ByPaths.Run E H none x xs z
+'ByPaths.toRun' depends on axioms: [propext, Quot.sound]
+ByPaths.reachIff {V C : Type} {E : ByPaths.Host V C} {H : ByPaths.Rel C} {f : C → Bool} {d : Bool}
+  (law : ∀ (a b : C), H a b ↔ StructureAudit.Turn d (f a) (f b)) (x y : V) :
+  ByPaths.Reach E H x y ↔ x ≠ y ∧ ByPaths.Both E f d x y
+'ByPaths.reachIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.sufficient {C : Type} {H : ByPaths.Rel C} (b : StructureAudit.Blocks H) : ByPaths.Universal H
+'ByPaths.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.Cert.runMap {V C : Type} {H : ByPaths.Rel C} {G : Stretch.Graph V} {f : Nat → C} {p : Option Nat} {x : V}
+  {xs : List V} {y : V} :
+  ByPaths.Run (ByPaths.Cert.paint G f) H (Option.map f p) x xs y ↔ ∃ q, Stretch.Run G (ByPaths.Cert.pull H f) p x xs y q
+'ByPaths.Cert.runMap' does not depend on any axioms
+ByPaths.Cert.reachMap {V C : Type} {H : ByPaths.Rel C} {G : Stretch.Graph V} {f : Nat → C} {x y : V} :
+  ByPaths.Reach (ByPaths.Cert.paint G f) H x y ↔ Stretch.Reach G (ByPaths.Cert.pull H f) x y
+'ByPaths.Cert.reachMap' does not depend on any axioms
+ByPaths.Cert.kernelMap {V C : Type} {H : ByPaths.Rel C} {G : Stretch.Graph V} {f : Nat → C} {K : V → Prop} :
+  ByPaths.Kernel (ByPaths.Cert.paint G f) H K ↔ Stretch.Kernel G (ByPaths.Cert.pull H f) K
+'ByPaths.Cert.kernelMap' does not depend on any axioms
+ByPaths.Cert.smallPaint {V C : Type} {G : Stretch.Graph V} (a : ByPaths.Cert.Template G) (f : Nat → C) :
+  ByPaths.Small (ByPaths.Cert.paint G f)
+'ByPaths.Cert.smallPaint' depends on axioms: [propext, Quot.sound]
+ByPaths.Cert.tested {V C : Type} {H : ByPaths.Rel C} (u : ByPaths.SmallTest H) {G : Stretch.Graph V}
+  (a : ByPaths.Cert.Template G) (f : Nat → C) : ∃ K, Stretch.Kernel G (ByPaths.Cert.pull H f) K
+'ByPaths.Cert.tested' depends on axioms: [propext, Quot.sound]
+ByPaths.Cert.returnTemplate : ByPaths.Cert.Template (Simulation.Edge Simulation.triangle)
+'ByPaths.Cert.returnTemplate' depends on axioms: [propext, Quot.sound]
+ByPaths.Cert.closeTurn {C : Type} {H : ByPaths.Rel C} (u : ByPaths.SmallTest H) (a b c : C) (aa : H a a) (cc : H c c)
+  (ab : H a b) (bc : H b c) (ca : H c a) : H a c
+'ByPaths.Cert.closeTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.Cert.triTemplate : ByPaths.Cert.Template ByPaths.Cert.Tri
+'ByPaths.Cert.triTemplate' depends on axioms: [propext, Quot.sound]
+ByPaths.Cert.cycleTurn {C : Type} {H : ByPaths.Rel C} (u : ByPaths.SmallTest H) (a b c : C) : H a b ∨ H b c ∨ H c a
+'ByPaths.Cert.cycleTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.Cert.loops {C : Type} {H : ByPaths.Rel C} (u : ByPaths.SmallTest H) (a : C) : H a a
+'ByPaths.Cert.loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoReturn.endpoints {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (h : NoReturn.Rules R) {i : X} {z : NoReturn.P X}
+  (p : Stretch.Reach (NoReturn.E D) R (NoReturn.P.y i) z) :
+  z = NoReturn.P.x i ∨ z = NoReturn.P.w i ∨ ∃ j, D i j ∧ z = NoReturn.P.y j
+'NoReturn.endpoints' depends on axioms: [propext]
+NoReturn.across {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (h : NoReturn.Rules R) (hd : Simulation.Loopless D)
+  {i j : X} (d : D i j) : Stretch.Reach (NoReturn.E D) R (NoReturn.P.y i) (NoReturn.P.y j)
+'NoReturn.across' depends on axioms: [propext]
+NoReturn.sinkFree {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (z : NoReturn.P X) :
+  ¬Stretch.Reach (NoReturn.E D) R NoReturn.P.s z
+'NoReturn.sinkFree' does not depend on any axioms
+NoReturn.xPath {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (i : X) :
+  Stretch.Reach (NoReturn.E D) R (NoReturn.P.x i) NoReturn.P.s
+'NoReturn.xPath' depends on axioms: [propext]
+NoReturn.wPath {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (h : NoReturn.Rules R) (i : X) :
+  Stretch.Reach (NoReturn.E D) R (NoReturn.P.w i) NoReturn.P.s
+'NoReturn.wPath' depends on axioms: [propext]
+NoReturn.recover {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (h : NoReturn.Rules R) {L : NoReturn.P X → Prop}
+  (k : Stretch.Kernel (NoReturn.E D) R L) : NoReturn.put (NoReturn.get L) = L
+'NoReturn.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoReturn.liftIff {X : Type} {D : X → X → Prop} {R : Stretch.Rule} (h : NoReturn.Rules R) (hd : Simulation.Loopless D)
+  (K : X → Prop) : Stretch.Kernel (NoReturn.E D) R (NoReturn.put K) ↔ Simulation.Ordinary D K
+'NoReturn.liftIff' depends on axioms: [propext]
+NoReturn.template : ByPaths.Cert.Template (NoReturn.E Simulation.triangle)
+'NoReturn.template' depends on axioms: [propext, Quot.sound]
+NoReturn.transitive {C : Type} {H : ByPaths.Rel C} (u : ByPaths.SmallTest H) (a b c : C) (ab : H a b) (bc : H b c) :
+  H a c
+'NoReturn.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Subdiv.template : ByPaths.Cert.Template Subdiv.E
+'Subdiv.template' depends on axioms: [propext, Quot.sound]
+Subdiv.obstruction {R : Stretch.Rule} (ab : R 0 1) (ba : ¬R 1 0) (ac : ¬R 0 2) {K : Subdiv.P → Prop}
+  (k : Stretch.Kernel Subdiv.E R K) : False
+'Subdiv.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Subdiv.strictBottom {C : Type} {H : ByPaths.Rel C} (u : ByPaths.SmallTest H) (a b c : C) (ab : H a b) (ba : ¬H b a) :
+  H a c
+'Subdiv.strictBottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.template : ByPaths.Cert.Template Six.E
+'Six.template' depends on axioms: [propext, Quot.sound]
+Six.afterRim {R : Stretch.Rule} (h : Six.Rules R) {i : Fin 3} {v : Bool} {xs : List Six.P} {z : Six.P} {q : Option Nat}
+  (r : Stretch.Run Six.E R (some (Six.colour v)) (i, !v) xs z q) : z = (i, !v)
+'Six.afterRim' depends on axioms: [propext]
+Six.endpoints {R : Stretch.Rule} (h : Six.Rules R) {i : Fin 3} {v : Bool} {z : Six.P}
+  (p : Stretch.Reach Six.E R (i, v) z) : z.fst = i ∨ z.fst = i + 1
+'Six.endpoints' depends on axioms: [propext]
+Six.next {R : Stretch.Rule} (h : Six.Rules R) (i : Fin 3) (v w : Bool) : Stretch.Reach Six.E R (i, v) (i + 1, w)
+'Six.next' depends on axioms: [propext, Quot.sound]
+Six.obstruction {R : Stretch.Rule} (h : Six.Rules R) {K : Six.P → Prop} (k : Stretch.Kernel Six.E R K) : False
+'Six.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.fork {C : Type} {H : ByPaths.Rel C} (u : ByPaths.SmallTest H) (a b c : C) (ab : H a b) (ac : H a c) (ba : ¬H b a)
+  (ca : ¬H c a) (bc : ¬H b c) (cb : ¬H c b) : False
+'Six.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.pairFromEdge {C : Type} {H : ByPaths.Rel C} (u : ByPaths.SmallTest H) (a b c : C) (ab : H a b) :
+  StructureAudit.Twin H a b ∨ StructureAudit.Twin H a c ∨ StructureAudit.Twin H b c
+'ByPaths.pairFromEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.smallLocal {C : Type} {H : ByPaths.Rel C} (u : ByPaths.SmallTest H) : StructureAudit.Local H
+'ByPaths.smallLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.classification {C : Type} (H : ByPaths.Rel C) : ByPaths.Universal H ↔ StructureAudit.Blocks H
+'ByPaths.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.preorderCriterion {C : Type} (H : ByPaths.Rel C) : ByPaths.Universal H ↔ StructureAudit.Local H
+'ByPaths.preorderCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.repairedStatement {C : Type} (H : ByPaths.Rel C) :
+  ByPaths.Universal H ↔ (∀ (x : C), H x x) ∧ StructureAudit.OffDiagonal H
+'ByPaths.repairedStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.literalFailure : (StructureAudit.OffDiagonal fun x x_1 => False) ∧ ¬ByPaths.Universal fun x x_1 => False
+'ByPaths.literalFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.finiteTest {C : Type} (H : ByPaths.Rel C) : ByPaths.Universal H ↔ ByPaths.SmallTest H
+'ByPaths.finiteTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.boundedWitness {C : Type} {H : ByPaths.Rel C} (bad : ¬ByPaths.Universal H) :
+  ∃ V E, ByPaths.Small E ∧ ¬∃ K, ByPaths.Kernel E H K
+'ByPaths.boundedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.threePositions {C : Type} (H : ByPaths.Rel C) :
+  ByPaths.Universal H ↔ ∀ (t : Fin 3 → C), ByPaths.Universal fun i j => H (t i) (t j)
+'ByPaths.threePositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.fromReturn {C X : Type} {H : ByPaths.Rel C} {D : ByPaths.Rel X} (hd : Simulation.Loopless D) {f : Nat → C}
+  (r : Simulation.Turns (ByPaths.Cert.pull H f)) :
+  ByPaths.Represents H D (ByPaths.Cert.paint (Simulation.Edge D) f) Simulation.lift Simulation.trace
+'ByPaths.fromReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.fromGap {C X : Type} {H : ByPaths.Rel C} {D : ByPaths.Rel X} (hd : Simulation.Loopless D) {f : Nat → C}
+  (r : NoReturn.Rules (ByPaths.Cert.pull H f)) :
+  ByPaths.Represents H D (ByPaths.Cert.paint (NoReturn.E D) f) NoReturn.put NoReturn.get
+'ByPaths.fromGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.simulation {C X : Type} {H : ByPaths.Rel C} {D : ByPaths.Rel X} (loopsH : ∀ (a : C), H a a)
+  (nt : ByPaths.Nontransitive H) (hd : Simulation.Loopless D) (l : List X) (covers : ∀ (x : X), x ∈ l) :
+  ∃ W E up down vs, (∀ (v : W), v ∈ vs) ∧ vs.length ≤ 4 * l.length + 1 ∧ ByPaths.Represents H D E up down
+'ByPaths.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ByPaths.recognize_iff {C : Type} (l : List C) (allc : ∀ (c : C), c ∈ l) (h : C → C → Bool) :
+  ByPaths.recognize l h = true ↔ ByPaths.Universal fun a b => h a b = true
+'ByPaths.recognize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.paintEq {C V : Type} {G : Stretch.Graph V} {A : Nat → C → Prop} (u : Dynamic.Unique G) {x y : V} {i : Nat}
+  (e : G x y i) : Dynamic.Paint G A x y = A i
+'Dynamic.paintEq' depends on axioms: [propext, Quot.sound]
+Dynamic.runIff {C V : Type} {G : Stretch.Graph V} {A : Nat → C → Prop} {H : C → C → Prop} {R : Stretch.Rule}
+  (u : Dynamic.Unique G) (nonempty : ∀ (i : Nat), ∃ c, A i c)
+  (localRule : ∀ (i j : Nat), Dynamic.Compat H (A i) (A j) ↔ R i j) (xs : List V) (x z : V) (p : Option Nat) :
+  Dynamic.DR (Dynamic.Paint G A) H (Option.map A p) x xs z ↔ ∃ q, Stretch.Run G R p x xs z q
+'Dynamic.runIff' depends on axioms: [propext, Quot.sound]
+Dynamic.pathIff {C V : Type} {G : Stretch.Graph V} {A : Nat → C → Prop} {H : C → C → Prop} {R : Stretch.Rule}
+  (u : Dynamic.Unique G) (ne : ∀ (i : Nat), ∃ c, A i c) (law : ∀ (i j : Nat), Dynamic.Compat H (A i) (A j) ↔ R i j)
+  (x y : V) : Dynamic.Path (Dynamic.Paint G A) H x y ↔ Stretch.Reach G R x y
+'Dynamic.pathIff' depends on axioms: [propext, Quot.sound]
+Dynamic.kernelIff {C V : Type} {G : Stretch.Graph V} {A : Nat → C → Prop} {H : C → C → Prop} {R : Stretch.Rule}
+  (u : Dynamic.Unique G) (ne : ∀ (i : Nat), ∃ c, A i c) (law : ∀ (i j : Nat), Dynamic.Compat H (A i) (A j) ↔ R i j)
+  (K : V → Prop) : Dynamic.DK (Dynamic.Paint G A) H K ↔ Stretch.Kernel G R K
+'Dynamic.kernelIff' depends on axioms: [propext, Quot.sound]
+Dynamic.hasColour {C : Type} (b g : C) (i : Nat) : ∃ c, Dynamic.palette b g i c
+'Dynamic.hasColour' depends on axioms: [propext, Quot.sound]
+Dynamic.directed {C : Type} {H : C → C → Prop} {b g : C} (bb : H b b) (gg : H g g) (gb : H g b) (bg : ¬H b g)
+  (i j : Nat) : Dynamic.Compat H (Dynamic.palette b g i) (Dynamic.palette b g j) ↔ Stretch.Applications.F1 i j
+'Dynamic.directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.transfer {C : Type} {H : C → C → Prop} {b g : C} (bb : H b b) (gg : H g g) (gb : H g b) (bg : ¬H b g) {X : Type}
+  {D : X → X → Prop} (hd : Simulation.Loopless D) (K : X → Prop) :
+  Dynamic.DK (Dynamic.Paint (Simulation.Edge D) (Dynamic.palette b g)) H (Simulation.lift K) ↔ Simulation.Ordinary D K
+'Dynamic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.noDirected {C : Type} {H : C → C → Prop} {b g : C} (bb : H b b) (gg : H g g) (gb : H g b) (bg : ¬H b g) :
+  ¬Dynamic.Universal H
+'Dynamic.noDirected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.negativeH3 : ¬Dynamic.Universal Dynamic.H3
+'Dynamic.negativeH3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.allLoops {C : Type} {H : C → C → Prop} (yes : Dynamic.Universal H) (b : C) : H b b
+'Dynamic.allLoops' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.Gap.law {C : Type} {H : C → C → Prop} {b g : C} (bb : H b b) (gg : H g g) (bg : ¬H b g) (gb : ¬H g b)
+  (i j : Nat) : Dynamic.Compat H (Dynamic.palette b g i) (Dynamic.palette b g j) ↔ Dynamic.Gap.R i j
+'Dynamic.Gap.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.Gap.endpoints {i : Fin 3} {z : Dynamic.Gap.P}
+  (p : Stretch.Reach Dynamic.Gap.E Dynamic.Gap.R (Dynamic.Gap.P.y i) z) :
+  z = Dynamic.Gap.P.x i ∨ z = Dynamic.Gap.P.w i ∨ z = Dynamic.Gap.P.y (i + 1)
+'Dynamic.Gap.endpoints' depends on axioms: [propext]
+Dynamic.Gap.obstruction : ¬∃ K, Stretch.Kernel Dynamic.Gap.E Dynamic.Gap.R K
+'Dynamic.Gap.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.Gap.noGap {C : Type} {H : C → C → Prop} {b g : C} (bb : H b b) (gg : H g g) (bg : ¬H b g) (gb : ¬H g b) :
+  ¬Dynamic.Universal H
+'Dynamic.Gap.noGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.necessary {C : Type} {H : C → C → Prop} (u : Dynamic.Universal H) (b g : C) : H b g
+'Dynamic.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.reset {C V : Type} {E : Dynamic.Host V C} {H : C → C → Prop} {p : Option (C → Prop)} {x z : V} {xs : List V}
+  (t : Dynamic.DR E H p x xs z) : Dynamic.DR E H none x xs z
+'Dynamic.reset' does not depend on any axioms
+Dynamic.suffixPath {C V : Type} {E : Dynamic.Host V C} {H : C → C → Prop} {p : Option (C → Prop)} {x z : V}
+  {xs : List V} (r : Dynamic.DR E H p x xs z) (n : (xs ++ [z]).Nodup) (a : V) (ha : a ∈ xs ++ [z]) : Dynamic.J E H a z
+'Dynamic.suffixPath' depends on axioms: [propext]
+Dynamic.prependJ {C V : Type} {E : Dynamic.Host V C} {H : C → C → Prop} (full : ∀ (i j : C), H i j) {x y z : V} {a : C}
+  (f : E x y a) (p : Dynamic.J E H y z) : Dynamic.J E H x z
+'Dynamic.prependJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.transJ {C V : Type} {E : Dynamic.Host V C} {H : C → C → Prop} (full : ∀ (i j : C), H i j) {x y z : V}
+  (p : Dynamic.J E H x y) (q : Dynamic.J E H y z) : Dynamic.J E H x z
+'Dynamic.transJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.representatives {V : Type} (T : V → V → Prop) (refl : ∀ (x : V), T x x)
+  (trans : ∀ ⦃x y z : V⦄, T x y → T y z → T x z) (l : List V) :
+  ∃ K, (∀ (x y : V), K x → K y → T x y → x = y) ∧ ∀ (x : V), x ∈ l → ∃ y, K y ∧ T x y
+'Dynamic.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.sufficient {C : Type} {H : C → C → Prop} (full : ∀ (i j : C), H i j) : Dynamic.Universal H
+'Dynamic.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamic.classification {C : Type} (H : C → C → Prop) : Dynamic.Universal H ↔ ∀ (b g : C), H b g
+'Dynamic.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Response.intact : Response.outputs 127 false = 2 ∧ Response.outputs 127 true = 1
+'Response.intact' depends on axioms: [propext]
+Response.damaged : ((List.range 127).all fun m => Response.outputs m false &&& Response.outputs m true != 0) = true
+'Response.damaged' depends on axioms: [propext]
+Response.frequencies :
+  (List.count 10 Response.census, List.count 5 Response.census, List.count 13 Response.census,
+      List.count 9 Response.census) =
+    (92, 28, 7, 1)
+'Response.frequencies' depends on axioms: [propext]
+Response.traverse (rs : List Response.Rel) (h : ∀ (r : Response.Rel), r ∈ rs → ∀ (x : Bool), ∃ y, r x y) (x : Bool) :
+  ∃ y, Response.follow rs x y
+'Response.traverse' depends on axioms: [propext]
+Response.closeCycle (r : Response.Rel) (rs : List Response.Rel) (pin : ∃ b, ∀ (x : Bool), r x b)
+  (total : ∀ (s : Response.Rel), s ∈ rs → ∀ (x : Bool), ∃ y, s x y) : ∃ x, Response.follow (r :: rs) x x
+'Response.closeCycle' depends on axioms: [propext]
+Deletion.unroll {X : Type} {E : Dynamic.Host (Simulation.Node X) Bool} {K : Simulation.Node X → Prop}
+  {l : List (Simulation.Node X)} {p : Deletion.Prev} {x : Simulation.Node X} :
+  Deletion.Hit E K l p x ↔
+    ¬x ∈ l ∧ ∃ y, Deletion.May p (E x y) ∧ ¬y ∈ x :: l ∧ (K y ∨ Deletion.Hit E K (x :: l) (some (E x y)) y)
+'Deletion.unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.start {X : Type} {E : Dynamic.Host (Simulation.Node X) Bool} {K : Simulation.Node X → Prop}
+  {x : Simulation.Node X} : Deletion.Hit E K [] none x ↔ ∃ y, K y ∧ Dynamic.Path E Dynamic.H3 x y
+'Deletion.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.ma {X : Type} {l : List (Simulation.Node X)} {p : Deletion.Prev} (m : X → Deletion.M) (D : X → X → Prop)
+  (K : Simulation.Node X → Prop) (i : X) :
+  Deletion.Hit (Deletion.G m D) K l p (Simulation.Node.a i) ↔
+    ¬Simulation.Node.a i ∈ l ∧
+      Deletion.May p (Deletion.G m D (Simulation.Node.a i) (Simulation.Node.w i)) ∧
+        Deletion.tailAt m D K l (Simulation.Node.a i) (Simulation.Node.w i)
+'Deletion.ma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.mw {X : Type} {l : List (Simulation.Node X)} {p : Deletion.Prev} (m : X → Deletion.M) (D : X → X → Prop)
+  (K : Simulation.Node X → Prop) (i : X) :
+  Deletion.Hit (Deletion.G m D) K l p (Simulation.Node.w i) ↔
+    ¬Simulation.Node.w i ∈ l ∧
+      (Deletion.May p (Deletion.G m D (Simulation.Node.w i) (Simulation.Node.v i)) ∧
+          Deletion.tailAt m D K l (Simulation.Node.w i) (Simulation.Node.v i) ∨
+        Deletion.May p (Deletion.G m D (Simulation.Node.w i) Simulation.Node.s) ∧
+          Deletion.tailAt m D K l (Simulation.Node.w i) Simulation.Node.s)
+'Deletion.mw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.mv {X : Type} {l : List (Simulation.Node X)} {p : Deletion.Prev} (m : X → Deletion.M) (D : X → X → Prop)
+  (K : Simulation.Node X → Prop) (i : X) :
+  Deletion.Hit (Deletion.G m D) K l p (Simulation.Node.v i) ↔
+    ¬Simulation.Node.v i ∈ l ∧
+      (Deletion.May p (Deletion.G m D (Simulation.Node.v i) (Simulation.Node.a i)) ∧
+          Deletion.tailAt m D K l (Simulation.Node.v i) (Simulation.Node.a i) ∨
+        Deletion.May p (Deletion.G m D (Simulation.Node.v i) (Simulation.Node.u i)) ∧
+          Deletion.tailAt m D K l (Simulation.Node.v i) (Simulation.Node.u i))
+'Deletion.mv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.mu {X : Type} {l : List (Simulation.Node X)} {p : Deletion.Prev} (m : X → Deletion.M) (D : X → X → Prop)
+  (K : Simulation.Node X → Prop) (i : X) :
+  Deletion.Hit (Deletion.G m D) K l p (Simulation.Node.u i) ↔
+    ¬Simulation.Node.u i ∈ l ∧
+      (Deletion.May p (Deletion.G m D (Simulation.Node.u i) (Simulation.Node.w i)) ∧
+          Deletion.tailAt m D K l (Simulation.Node.u i) (Simulation.Node.w i) ∨
+        ∃ j,
+          D i j ∧
+            Deletion.May p (Deletion.G m D (Simulation.Node.u i) (Simulation.Node.v j)) ∧
+              Deletion.tailAt m D K l (Simulation.Node.u i) (Simulation.Node.v j))
+'Deletion.mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.ms {X : Type} {l : List (Simulation.Node X)} {p : Deletion.Prev} (m : X → Deletion.M) (D : X → X → Prop)
+  (K : Simulation.Node X → Prop) : ¬Deletion.Hit (Deletion.G m D) K l p Simulation.Node.s
+'Deletion.ms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.exitTerm {X : Type} (m : X → Deletion.M) (D : X → X → Prop) (K : Simulation.Node X → Prop) (i j : X)
+  (d : D i j) (L : List (Simulation.Node X)) (va : ¬Simulation.Node.a j ∈ L) (vw : ¬Simulation.Node.w j ∈ L)
+  (vv : ¬Simulation.Node.v j ∈ L) :
+  Deletion.tailAt m D K L (Simulation.Node.u i) (Simulation.Node.v j) ↔ Deletion.emit m K j
+'Deletion.exitTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.outU {X : Type} {p : Deletion.Prev} (m : X → Deletion.M) (D : X → X → Prop) (K : Simulation.Node X → Prop)
+  (hd : Simulation.Loopless D) (i : X) (L : List (Simulation.Node X)) (ok : Deletion.safe i L)
+  (pp : p = none ∨ ∃ r, p = some r ∧ r true) :
+  Deletion.Hit (Deletion.G m D) K L p (Simulation.Node.u i) ↔
+    ¬Simulation.Node.u i ∈ L ∧
+      (Deletion.May p (Deletion.G m D (Simulation.Node.u i) (Simulation.Node.w i)) ∧
+          Deletion.tailAt m D K L (Simulation.Node.u i) (Simulation.Node.w i) ∨
+        Deletion.signal m D K i)
+'Deletion.outU' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.outUG {X : Type} (m : X → Deletion.M) (D : X → X → Prop) (K : Simulation.Node X → Prop)
+  (hd : Simulation.Loopless D) (i : X) (L : List (Simulation.Node X)) (ok : Deletion.safe i L) :
+  Deletion.Hit (Deletion.G m D) K L (some (Deletion.G m D (Simulation.Node.v i) (Simulation.Node.u i)))
+      (Simulation.Node.u i) ↔
+    ¬Simulation.Node.u i ∈ L ∧
+      (Deletion.May (some (Deletion.G m D (Simulation.Node.v i) (Simulation.Node.u i)))
+            (Deletion.G m D (Simulation.Node.u i) (Simulation.Node.w i)) ∧
+          Deletion.tailAt m D K L (Simulation.Node.u i) (Simulation.Node.w i) ∨
+        Deletion.on (m i) 5 ∧ Deletion.signal m D K i)
+'Deletion.outUG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.hitA {X : Type} (m : X → Deletion.M) (D : X → X → Prop) (K : Simulation.Node X → Prop)
+  (hd : Simulation.Loopless D) (i : X) :
+  Deletion.Hit (Deletion.G m D) K [] none (Simulation.Node.a i) ↔
+    Deletion.on (m i) 0 ∧
+      (K (Simulation.Node.w i) ∨
+        Deletion.on (m i) 1 ∧
+          (K (Simulation.Node.v i) ∨
+            Deletion.on (m i) 2 ∧ Deletion.on (m i) 5 ∧ (K (Simulation.Node.u i) ∨ Deletion.signal m D K i)))
+'Deletion.hitA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.hitW {X : Type} (m : X → Deletion.M) (D : X → X → Prop) (K : Simulation.Node X → Prop)
+  (hd : Simulation.Loopless D) (hz : K Simulation.Node.s) (i : X) :
+  Deletion.Hit (Deletion.G m D) K [] none (Simulation.Node.w i) ↔
+    Deletion.on (m i) 3 ∨
+      (Deletion.on (m i) 1 ∨ Deletion.on (m i) 2) ∧
+        (K (Simulation.Node.v i) ∨
+          Deletion.on (m i) 4 ∧ K (Simulation.Node.a i) ∨
+            Deletion.on (m i) 2 ∧ Deletion.on (m i) 5 ∧ (K (Simulation.Node.u i) ∨ Deletion.signal m D K i))
+'Deletion.hitW' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.hitV {X : Type} (m : X → Deletion.M) (D : X → X → Prop) (K : Simulation.Node X → Prop)
+  (hd : Simulation.Loopless D) (hz : K Simulation.Node.s) (i : X) :
+  Deletion.Hit (Deletion.G m D) K [] none (Simulation.Node.v i) ↔
+    Deletion.on (m i) 4 ∧ (K (Simulation.Node.a i) ∨ Deletion.on (m i) 0 ∧ K (Simulation.Node.w i)) ∨
+      Deletion.on (m i) 5 ∧
+        (K (Simulation.Node.u i) ∨
+          Deletion.signal m D K i ∨ Deletion.on (m i) 6 ∧ (K (Simulation.Node.w i) ∨ Deletion.on (m i) 3))
+'Deletion.hitV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.hitU {X : Type} (m : X → Deletion.M) (D : X → X → Prop) (K : Simulation.Node X → Prop)
+  (hd : Simulation.Loopless D) (hz : K Simulation.Node.s) (i : X) :
+  Deletion.Hit (Deletion.G m D) K [] none (Simulation.Node.u i) ↔
+    Deletion.signal m D K i ∨
+      Deletion.on (m i) 6 ∧
+        (K (Simulation.Node.w i) ∨
+          Deletion.on (m i) 3 ∨
+            (Deletion.on (m i) 1 ∨ Deletion.on (m i) 2) ∧
+              (K (Simulation.Node.v i) ∨ Deletion.on (m i) 4 ∧ K (Simulation.Node.a i)))
+'Deletion.hitU' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.dk_iff {X : Type} (m : X → Deletion.M) (D : X → X → Prop) (hd : Simulation.Loopless D)
+  (k : X → Deletion.Pick) :
+  Dynamic.DK (Deletion.G m D) Dynamic.H3 (Deletion.selectK k) ↔
+    ∀ (i : X), Deletion.good (m i) (∃ j, D i j ∧ Deletion.out (m j) (k j)) (k i)
+'Deletion.dk_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.represent {X : Type} (m : X → Deletion.M) (D : X → X → Prop) (K : Simulation.Node X → Prop)
+  (h : Dynamic.DK (Deletion.G m D) Dynamic.H3 K) : ∃ k, K = Deletion.selectK k
+'Deletion.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.compareTable (b : Deletion.M) (q t : Bool) :
+  Deletion.Can b (q = true) (t = true) ↔ (Response.outputs (↑b) q).testBit t.toNat = true
+'Deletion.compareTable' depends on axioms: [propext, Quot.sound]
+Deletion.global {X : Type} (m : X → Deletion.M) (D : X → X → Prop) (hd : Simulation.Loopless D) :
+  (∃ K, Dynamic.DK (Deletion.G m D) Dynamic.H3 K) ↔ ∃ t, ∀ (i : X), Deletion.Can (m i) (∃ j, D i j ∧ t j) (t i)
+'Deletion.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.evenTrans {X : Type} {D : X → X → Prop} {x y z : X} (h : Deletion.Even D x y) (g : Deletion.Even D y z) :
+  Deletion.Even D x z
+'Deletion.evenTrans' does not depend on any axioms
+Deletion.inheritOdd {X : Type} {D R : X → X → Prop} (no : Deletion.NoOdd D) (sub : ∀ (x y : X), R x y → D x y) :
+  Deletion.NoOdd R
+'Deletion.inheritOdd' does not depend on any axioms
+Deletion.seed {X : Type} {D : X → X → Prop} {A : X → Prop} (l : List X) (cover : ∀ (x : X), A x → x ∈ l) (ex : ∃ x, A x)
+  (no : Deletion.NoOdd D) :
+  ∃ S,
+    (∃ x, S x) ∧
+      (∀ (x : X), S x → A x) ∧ (∀ (x y : X), S x → S y → ¬D x y) ∧ ∀ (x y : X), S x → A y → D x y → ∃ z, S z ∧ D y z
+'Deletion.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.richardson {X : Type} {D : X → X → Prop} {A : X → Prop} (no : Deletion.NoOdd D) (l : List X)
+  (cover : ∀ (x : X), A x → x ∈ l) : ∃ K, (∀ (x : X), K x → A x) ∧ ∀ (x : X), A x → (K x ↔ ¬∃ y, D x y ∧ K y)
+'Deletion.richardson' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.toBits (b : Deletion.M) (q t : Prop) [Decidable q] [Decidable t] :
+  Deletion.Can b q t ↔ (Response.outputs (↑b) (decide q)).testBit (decide t).toNat = true
+'Deletion.toBits' depends on axioms: [propext, Quot.sound]
+Deletion.intactIff (q t : Prop) : Deletion.Can 127 q t ↔ (t ↔ ¬q)
+'Deletion.intactIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.pin (b : Deletion.M) (h : b ≠ 127) : ∃ t, ∀ (q : Prop), Deletion.Can b q t
+'Deletion.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.survives {X : Type} {D : X → X → Prop} (m : X → Deletion.M) (hd : Simulation.Loopless D) (l : List X)
+  (cover : ∀ (x : X), x ∈ l) (no : Deletion.NoOdd (Deletion.core m D)) : ∃ K, Dynamic.DK (Deletion.G m D) Dynamic.H3 K
+'Deletion.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.allDeletions {X : Type} {D : X → X → Prop} (no : Deletion.NoOdd D) (l : List X) (cover : ∀ (x : X), x ∈ l)
+  (m : X → Deletion.M) (R : X → X → Prop) (sub : ∀ (i j : X), R i j → D i j) :
+  ∃ K, Dynamic.DK (Deletion.G m R) Dynamic.H3 K
+'Deletion.allDeletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.ringFree {n : Nat} (hn : 3 ≤ n) : Simulation.Loopless Deletion.ring
+'Deletion.ringFree' depends on axioms: [propext, Quot.sound]
+Deletion.incNoOdd {X : Type} {R : X → X → Prop} (f : X → Nat) (inc : ∀ (i j : X), R i j → f i < f j) : Deletion.NoOdd R
+'Deletion.incNoOdd' does not depend on any axioms
+Deletion.properRing {n : Nat} (hn : 3 ≤ n) (m : Fin n → Deletion.M) (D : Fin n → Fin n → Prop)
+  (sub : ∀ (i j : Fin n), D i j → Deletion.ring i j) (cut : ∃ i, m i ≠ 127 ∨ ¬D i (Deletion.nxt i)) :
+  ∃ K, Dynamic.DK (Deletion.G m D) Dynamic.H3 K
+'Deletion.properRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.oddRing {n : Nat} (hn : 3 ≤ n) (odd : n % 2 = 1) :
+  ¬∃ K, Dynamic.DK (Deletion.G (fun x => 127) Deletion.ring) Dynamic.H3 K
+'Deletion.oddRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.pack (b0 b1 b2 b3 b4 b5 b6 : Prop) :
+  ∃ r,
+    (Deletion.on r 0 ↔ b0) ∧
+      (Deletion.on r 1 ↔ b1) ∧
+        (Deletion.on r 2 ↔ b2) ∧
+          (Deletion.on r 3 ↔ b3) ∧ (Deletion.on r 4 ↔ b4) ∧ (Deletion.on r 5 ↔ b5) ∧ (Deletion.on r 6 ↔ b6)
+'Deletion.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.unpack {X : Type} {R : X → X → Prop} {E : Dynamic.Host (Simulation.Node X) Bool}
+  (sub : Deletion.Sub E (Deletion.full R)) : ∃ m D, (∀ (i j : X), D i j → R i j) ∧ E = Deletion.G m D
+'Deletion.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.hereditary {X : Type} {R : X → X → Prop} (no : Deletion.NoOdd R) (l : List X) (cov : ∀ (x : X), x ∈ l)
+  {E : Dynamic.Host (Simulation.Node X) Bool} (sub : Deletion.Sub E (Deletion.full R)) : ∃ K, Dynamic.DK E Dynamic.H3 K
+'Deletion.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.critical {n : Nat} (hn : 3 ≤ n) (odd : n % 2 = 1) (E : Dynamic.Host (Simulation.Node (Fin n)) Bool)
+  (sub : Deletion.Sub E (Deletion.full Deletion.ring)) :
+  (∃ K, Dynamic.DK E Dynamic.H3 K) ↔ E ≠ Deletion.full Deletion.ring
+'Deletion.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.noCycle {X : Type} {R : X → X → Prop} (all : Deletion.Hered R) (hd : Simulation.Loopless R) {n : Nat}
+  (hn : 3 ≤ n) (odd : n % 2 = 1) (f : Fin n → X) (inj : ∀ (i j : Fin n), f i = f j → i = j)
+  (edges : ∀ (i : Fin n), R (f i) (f (Deletion.nxt i))) : False
+'Deletion.noCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.shortenTour {X : Type} {R : X → X → Prop} (all : Deletion.Hered R) (hd : Simulation.Loopless R) (n : Nat)
+  (f : Nat → X) (tour : Deletion.Tour R n f) : False
+'Deletion.shortenTour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.evenSeq {X : Type} {R : X → X → Prop} {x y : X} (p : Deletion.Even R x y) :
+  ∃ n f, n % 2 = 0 ∧ f 0 = x ∧ f n = y ∧ ∀ (i : Nat), i < n → R (f i) (f (i + 1))
+'Deletion.evenSeq' depends on axioms: [propext, Quot.sound]
+Deletion.exactCriterion {X : Type} {R : X → X → Prop} (hd : Simulation.Loopless R) (l : List X)
+  (cov : ∀ (x : X), x ∈ l) : Deletion.Hered R ↔ Deletion.NoOdd R
+'Deletion.exactCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.below {X : Type} {R D : X → X → Prop} (b : X → Deletion.M) (sub : ∀ (i j : X), D i j → R i j) :
+  Deletion.Sub (Deletion.G b D) (Deletion.full R)
+'Deletion.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.intactMono {X : Type} {R D : X → X → Prop} {m b : X → Deletion.M}
+  (sub : Deletion.Sub (Deletion.G b D) (Deletion.G m R)) (i : X) (eq : b i = 127) : m i = 127
+'Deletion.intactMono' depends on axioms: [propext, Quot.sound]
+Deletion.damagedCriterion {X : Type} {R : X → X → Prop} (m : X → Deletion.M) (hd : Simulation.Loopless R) (l : List X)
+  (cov : ∀ (x : X), x ∈ l) :
+  (∀ (E : Dynamic.Host (Simulation.Node X) Bool), Deletion.Sub E (Deletion.G m R) → ∃ K, Dynamic.DK E Dynamic.H3 K) ↔
+    Deletion.NoOdd (Deletion.core m R)
+'Deletion.damagedCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deletion.expansion {X : Type} (D : X → X → Prop) :
+  Deletion.full D = Dynamic.Paint (Simulation.Edge D) (Dynamic.palette false true)
+'Deletion.expansion' depends on axioms: [propext, Quot.sound]
+Repair.charge {X : Type} {R : X → X → Prop} (m : X → Deletion.M) (hd : Simulation.Loopless R) (l : List X)
+  (cov : ∀ (x : X), x ∈ l) (L : List (Repair.Arc X)) (ok : Repair.Robust (Repair.dropArcs (Deletion.G m R) L)) :
+  Deletion.NoOdd (Repair.cut (Deletion.core m R) (List.filterMap Repair.tailIndex L))
+'Repair.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repair.disable {X : Type} {R : X → X → Prop} (m : X → Deletion.M) (hd : Simulation.Loopless R) (l : List X)
+  (cov : ∀ (x : X), x ∈ l) (S : List X) (ok : Deletion.NoOdd (Repair.cut (Deletion.core m R) S)) :
+  Repair.Robust (Repair.dropArcs (Deletion.G m R) (List.map Repair.ab S))
+'Repair.disable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repair.budgetIff {X : Type} {R : X → X → Prop} (m : X → Deletion.M) (hd : Simulation.Loopless R) (l : List X)
+  (cov : ∀ (x : X), x ∈ l) (k : Nat) : Repair.ArcBudget (Deletion.G m R) k ↔ Repair.VertexBudget (Deletion.core m R) k
+'Repair.budgetIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fork.shape :
+  (Fork.vs.length = 7 ∧ ∀ (i : Fork.V), i ∈ Fork.vs) ∧
+    (Fork.arcs.length = 10 ∧ ∀ (i j : Fork.V) (c : Nat), Fork.E i j c ↔ (i, j, c) ∈ Fork.arcs) ∧
+      (∀ (i j : Fork.V) (c : Nat), Fork.E i j c → c < 3 ∧ ¬∃ d, Fork.E j i d) ∧
+        (∀ (i j : Fork.V) (c d : Nat), Fork.E i j c → Fork.E i j d → c = d) ∧
+          ∀ (i : Fork.V), ∃ l, l.length ≤ 2 ∧ ∀ (j : Fork.V) (c : Nat), Fork.E i j c → j ∈ l
+'Fork.shape' depends on axioms: [propext, Quot.sound]
+Fork.one {H : Stretch.Rule} {i j : Fork.V} {c : Nat} (e : Fork.E i j c) : Stretch.Reach Fork.E H i j
+'Fork.one' depends on axioms: [propext]
+Fork.stop {H : Stretch.Rule} (h : Fork.Rules H) {i j k : Fork.V} {c : Nat} {xs : List Fork.V} {o : Option Nat}
+  (e : Fork.E i j c) (ne : c ≠ 0) (g : Stretch.Run Fork.E H (some c) j xs k o) : k = j
+'Fork.stop' depends on axioms: [propext]
+Fork.inside {H : Stretch.Rule} (h : Fork.Rules H) {i j : Fork.V} {xs : List Fork.V} {a b : Option Nat}
+  (g : Stretch.Run Fork.E H a i xs j b) (hi : Fork.tri i) : Fork.tri j ∨ j = Fork.V.p ∨ j = Fork.V.q
+'Fork.inside' depends on axioms: [propext]
+Fork.outside {H : Stretch.Rule} (h : Fork.Rules H) {i j : Fork.V} (hi : ¬Fork.tri i) (g : Stretch.Reach Fork.E H i j) :
+  ∃ c, Fork.E i j c
+'Fork.outside' depends on axioms: [propext]
+Fork.obstruction {H : Stretch.Rule} {K : Fork.V → Prop} (h : Fork.Rules H) (k : Stretch.Kernel Fork.E H K) : False
+'Fork.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

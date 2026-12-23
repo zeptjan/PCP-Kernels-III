@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,tikz,fancyhdr,microtype}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{152F49}\definecolor{ocean}{HTML}{056A6B}
+\definecolor{B}{HTML}{195AB0}\definecolor{G}{HTML}{097447}\definecolor{R}{HTML}{B83528}
+\colorlet{bluec}{B}\colorlet{greenc}{G}\colorlet{redc}{R}
+\usepackage[colorlinks=true,linkcolor=ocean,urlcolor=ocean,pdftitle={Kernels by ordinary and dynamic H-paths},pdfauthor={zeptjan}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{ocean} PAPER III \quad / \quad GRAPH THEORY}
+\rhead{\small\sffamily\color{ink}KERNELS BY ORDINARY AND DYNAMIC PATHS}
+\rfoot{\sffamily\small\thepage}\lfoot{\small\sffamily zeptjan\quad $\cdot$\quad Preprint\quad $\cdot$\quad 23 December 2026}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\pagehead}[2]{\clearpage\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\color{ink}\LARGE #1\quad #2\par}\medskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{ocean}#1}\par}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\ar}[1]{\xrightarrow{\,#1\,}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\lift}{\mathcal{L}}
+\newcommand{\dyn}{\mathcal{D}}
+\renewcommand{\arraystretch}{1.17}
+\begin{document}
+\pdfbookmark[1]{Main results}{start}
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont Kernels by ordinary and dynamic\\[2pt] $H$-paths\par}
+{\large\sffamily zeptjan}\hfill{\sffamily\color{ocean}23 December 2026 \quad / \quad Preprint}
+\par\medskip
+\key{Abstract.} We give a negative answer to Problem 17 of Benítez-Bobadilla, Galeana-Sánchez and Hernández-Cruz [1]. A 13-vertex oriented graph with 21 coloured arcs has no kernel by $F_1$-paths. Expanding three arcs into parallel pairs answers the second open question of [2, p.~51] negatively. These decisions select the appropriate alternatives in the authors' conditional classifications. We give direct proofs of both classifications, with explicit bounds on witnesses. For the dynamic construction we also identify precisely when every further subgraph of a damaged host has a kernel. The minimum number of coloured arcs needed to secure this property is the directed odd cycle transversal number of the surviving intact blocks.
+
+\sub{1\quad Two ways to read a coloured path}
+A \emph{pattern} $H$ is a finite digraph on colours, with loops permitted. Write $XY$ for the turn from colour $X$ to colour $Y$. The host is a finite loopless multidigraph. Each arc has one colour in $V(H)$. Opposite arcs, parallel arcs and unused colours are allowed. All paths here have positive length and pairwise distinct vertices. For consecutive steps of a directed path let $A_i$ be the nonempty set of colours available on step $i$.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item An \emph{ordinary $H$-path} chooses one colour $c_i\in A_i$ for every step, with $c_ic_{i+1}$ allowed at every turn.
+\item A \emph{dynamic $H$-path} requires, separately at every turn, some allowed pair in $A_i\times A_{i+1}$. The two turns sharing a step may use different parallel arcs there.
+\end{itemize}
+For either rule a \emph{kernel} is a set $K$ such that no distinct members are joined by a legal path in either direction, and every vertex outside $K$ has a legal path to a member. All paths are taken in the entire host. An \emph{arc-kernel} uses only single arcs for these two tests. A pattern is \emph{universal} for the rule if every host so coloured has a kernel.
+
+\sub{The two classifications}
+\key{Theorem 1.} Ordinary universality holds exactly for preorders with at most two classes of mutually related colours. Dynamic universality holds exactly when every ordered pair of colours is allowed, including loops.
+
+The empty palette, if admitted, permits only edgeless hosts. Sections 2--5 prove Theorem~1 and a common size bound for ordinary obstructions. Sections 6--9 treat deletions, counts and repairs. Section 10 distinguishes the formal and written results.
+
+\sub{The idea behind the obstruction}
+In a directed triangle no selection can alternate between membership and nonmembership. We arrange for exactly this triangle to appear among vertices still eligible after a sink has been forced. Auxiliary vertices remain available inside paths even when they are excluded from a kernel. One must compute reachability before restricting to eligible vertices. This observation also underlies the recolouring constructions in \href{https://github.com/zeptjan/PCP-Kernels-II-Transformations}{Paper II}.
+
+\pagehead{2}{One obstruction answers both questions}
+In [1, p.~532], $F_1$ has colours $B,G,R$ and every turn except $BG$. In [2, Fig.~5], $H_3$ has colours $B,G$ and exactly $BB,GG,GB$. The pattern $H_4$ of [2] is $F_1$ of [1]. The equivalence between the two decisions is due to [2, Theorem~12]. We use its expansion on a host with one colour per ordered pair.
+
+\sub{The construction}
+Let $J$ be a finite loopless digraph on $I$ with $n$ vertices and $m$ arcs, interpreted as an arc relation. In the ordinary lift $\lift(J)$ use one common sink $s$ and four vertices $a_i,b_i,c_i,d_i$ for each $i\in I$. Add six local arcs per block. Add the blue exit $d_i\to c_j$ for every $i\to j$ in $J$. Include no other arcs.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  pt/.style={circle,draw=ink,fill=white,minimum size=8mm,inner sep=1pt},
+  ed/.style={-{Stealth[length=2.4mm]},line width=1.05pt},
+  lab/.style={font=\small\sffamily\bfseries,fill=white,inner sep=1.5pt}]
+\fill[ink!4,rounded corners=7pt](-.78,-.72) rectangle (5.70,2.70);
+\node[pt] (a) at (0,0) {$a_i$};
+\node[pt] (w) at (2.45,1.96) {$b_i$};
+\node[pt] (v) at (2.45,0) {$c_i$};
+\node[pt] (u) at (4.9,0) {$d_i$};
+\node[pt,fill=greenc!7] (s) at (7.5,1.96) {$s$};
+\node[pt] (j) at (7.5,0) {$c_j$};
+\draw[ed,bluec] (a) -- node[lab] {B} (w);
+\draw[ed,redc] (w) -- node[lab] {R} (v);
+\draw[ed,greenc] (w) -- node[lab] {G} (s);
+\draw[ed,bluec] (v) -- node[lab] {B} (a);
+\draw[ed,greenc] (v) -- node[lab] {G} (u);
+\draw[ed,greenc] (u) -- node[lab] {G} (w);
+\draw[ed,bluec] (u) -- node[lab] {B} (j);
+\node[anchor=west,font=\footnotesize\sffamily,text=ink] at (8.1,1.96) {shared sink};
+\node[anchor=west,font=\footnotesize\sffamily,text=ink] at (8.1,0) {one exit per arc $i\to j$};
+\end{tikzpicture}
+\end{center}
+\key{Figure 1.} The shaded area is block $i$. The green arc to $s$ counts as local. In the dynamic lift $\dyn(J)$ replace each red arc by one blue and one green arc with the same endpoints.
+
+\key{Theorem 2.} The map $S\mapsto\{s\}\cup\{a_i:i\in S\}$ bijects the ordinary arc-kernels of $J$ with the $F_1$-path kernels of $\lift(J)$ and the dynamic $H_3$-path kernels of $\dyn(J)$. Both lifts have $4n+1$ vertices. Their arc counts are $6n+m$ and $7n+m$, respectively.
+
+\key{Proof.} The sink $s$ is forced because it cannot reach any other vertex. The vertices $b_i,c_i,d_i$ reach $s$ along green arcs, so independence excludes them. From $a_i$ the initial blue step blocks the direct green exit. Progress requires $b_i,c_i,d_i$ in order. Returning from $c_i$ to $a_i$ or from $d_i$ to $b_i$ repeats a vertex. After the exit into $c_j$ the blue arrival blocks the green step. The only possible continuation is a prefix of $c_j,a_j,b_j$. At $b_j$ the sink turn is forbidden and returning to $c_j$ repeats it. Thus
+\[
+ a_i\not\leadsto s,\qquad a_i\leadsto a_j\ \Longleftrightarrow\ i\to j\text{ in }J .
+\]
+The witness has word $BRGBB$ and is simple since $i\ne j$. Independence and absorption on the remaining candidates are exactly the base conditions. Projection to the selected indices is the inverse. For the dynamic host the only incompatible successive bundles among $\{B\},\{G\},\{B,G\}$ are $\{B\},\{G\}$ in that order. Hence every legal vertex sequence is preserved.\done
+
+\key{Corollary.} Take the directed triangle for $J$. Membership of each index would have to negate membership of its successor. Three negations cannot close. Thus the 13-vertex lifts, with 21 and 24 arcs respectively, answer both questions negatively.
+
+\sub{Why a walk would give the wrong answer}
+The walk $a_i,b_i,c_i,d_i,b_i,s$ has word $BRGGG$ and reaches the sink. It repeats $b_i$. Removing the detour leaves the forbidden word $BG$. Thus $\{s\}$ is a kernel under the walk rule, even though no path kernel exists.
+
+\pagehead{3}{The ordinary classification}
+A violation on a subset of colours suffices, since colours may go unused. If $XX$ is missing, a directed triangle coloured entirely $X$ permits only single steps and has no kernel. Assume henceforth that the pattern is reflexive.
+
+\sub{Every failure of transitivity simulates arc-kernels}
+\key{Proposition 3.} If $H$ is reflexive and nontransitive, every finite loopless digraph $J$ on $n$ vertices admits a host with at most $4n+1$ vertices and at most one arc per ordered pair whose $H$-path kernels correspond bijectively to the arc-kernels of $J$.
+
+\key{Proof.} Choose distinct $X,Y,Z$ with $XY,YZ$ allowed and $XZ$ forbidden.
+
+\key{If $ZX$ is allowed,} take Figure~1 with $B=X,R=Y,G=Z$. The proof of Theorem~2 needs only $XY,YZ,ZX,XX,ZZ$ and the prohibition of $XZ$. Thus other turns can vary freely.
+
+\key{If $ZX$ is forbidden,} adapt the two-way internal pair in [1, Fig.~5]. Take a sink $s$, three vertices per index and the arcs
+\[
+ a_i\ar X b_i,\quad b_i\ar Z s,\quad
+ b_i\ar Y c_i,\quad c_i\ar Y b_i,\qquad c_i\ar Z a_j\quad(i\to j).
+\]
+Both auxiliary vertices reach $s$. From $a_i$ the direct turn to $s$ fails, and returning from $c_i$ to $b_i$ repeats a vertex. The word $XYZ$ reaches $a_j$ precisely for each exit. The next $X$ is forbidden after $Z$. This proves the same bijection.\done
+
+For an oriented variant replace $c_i\ar Y b_i$ by $c_i\ar Y d_i\ar Y b_i$. All auxiliary vertices still reach $s$. The attempted return still repeats $b_i$. On the triangle base this version has 13 vertices and 18 arcs. The first case already has oriented support because the base has no loops.
+
+\sub{Three classes force failure}
+For a preorder put $x\sim y$ when $xy$ and $yx$ are allowed. Transitivity makes this an equivalence relation and allows substitution within each class. Choose three distinct classes if possible. Their representatives form a three-element partial order.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item If there is no strict comparison, colour a directed triangle with the three colours in order. No two successive steps are legal.
+\item If $X<Y$ and $X\nleq Z$, replace each arc of a directed triangle by $a_i\ar X b_i\ar Y a_{i+1}$ and add $b_i\ar Z s$. The sink excludes $b_i$. Neither $YX$ nor $XZ$ works, so the candidate relation is precisely the triangle. This is the subdivision idea in [4, Theorem~11].
+\item Otherwise every strict lower endpoint is below both other elements. Antisymmetry leaves a unique bottom and incomparable maxima. Section~4 treats this fork.
+\end{enumerate}
+
+\pagehead{4}{An oriented witness for the fork}
+Take the pattern with loops at $R,B,G$ and just the off-diagonal turns $RB,RG$. The six-vertex example of [3], reproduced in [4], uses opposite arcs. To retain an out-degree bound of two and avoid opposite arcs, use the following seven vertices instead.
+\begin{center}\input{fork.tex}\end{center}
+\key{Figure 2.} The inner red triangle can reach both $p$ and $q$. Every blue or green step must end a legal path, since each available next step has a forbidden colour.
+
+\key{Lemma 4.} The graph in Figure~2 has no kernel by paths for the fork.
+
+\key{Proof.} Each triangle vertex can rotate along the red triangle to either exit and take it. Thus its distinct targets are the other two triangle vertices and $p,q$. The other rows are
+\[
+  p\leadsto\{r\},\qquad q\leadsto\{t\},\qquad
+  r\leadsto\{y,z\},\qquad t\leadsto\{x\}.
+\]
+If $x$ belongs to a kernel, $q$ is excluded. Absorbing $q$ forces $t$, which conflicts with $x$. If $y$ or $z$ belongs, $p$ is excluded, forcing $r$, again a conflict. Hence the triangle is omitted. Then $r,t$ must both belong, excluding $p,q$. No triangle vertex is absorbed.\done
+
+\sub{All restrictions simultaneously}
+\key{Corollary 5.} Every nonuniversal ordinary pattern has a witness on at most 13 vertices and 21 arcs, using at most three colours, with no parallel or opposite arcs and maximum out-degree two. All these restrictions hold on the same witness.
+
+\begin{center}\small
+\begin{tabularx}{.96\linewidth}{@{}Xrrr@{}}
+\toprule
+Obstruction & Vertices & Arcs & Max.\ out-degree\\\midrule
+Missing loop or three incomparable classes &3&3&1\\
+Failed transitivity, return allowed &13&21&2\\
+Failed transitivity, return forbidden, oriented version &13&18&2\\
+Strict comparison with a missing turn &7&9&2\\
+Fork &7&10&2\\\bottomrule
+\end{tabularx}
+\end{center}
+Sections 2--4 give the rows. If none applies, the quotient preorder has at most two classes. Section~5 proves sufficiency and completes the corollary. We do not claim that 13 or 21 is optimal.
+
+\pagehead{5}{Why the positive cases work}
+Within a mutual class all turns are present. Between two distinct classes there are either no turns or all turns in exactly one direction. Let $P,Q$ be reachability using only arcs from the respective classes, including zero steps. Each is a preorder. An empty class gives equality. Off the diagonal the legal relation is $P\cup Q$ when classes cannot mix, and $P;Q$ when the first can precede the second. Here $x(P;Q)y$ means $xPzQy$ for some $z$. Erasing a closed segment of a concatenation preserves the order of the two classes, giving a simple path.
+
+\sub{Union of two preorders}
+For $L=P\cup Q$, call $v$ covered by $S$ if $vLs$ for some $s\in S$. Start with $S$ empty. Maintain independence on distinct members and coverage of every $P$-successor of every member. If the uncovered set $U$ is nonempty choose $t\in U$ maximal for $P$ there, so $tPv$ with $v\in U$ implies $vPt$. Replace
+\[
+ S\quad\text{by}\quad S'=\{s\in S:\neg sQt\}\cup\{t\}.
+\]
+No old member has a $P$-step to $t$ by the invariant. The members with a $Q$-step to $t$ are removed. Since $t$ was uncovered it reaches no old member. Thus $S'$ is independent.
+
+Every old $Q$-predecessor of $S$ remains a $Q$-predecessor of $S'$ by transitivity. For a retained $s$ with $sPv$, any old cover $vPu$ forces $u=s$ by independence. For $tPv$, an uncovered $v$ satisfies $vPt$, while a previously covered $v$ must have a $Q$-cover, since a $P$-cover would cover $t$. This verifies the invariant. The $Q$-predecessor set grows by at least $t$ at each update. Finiteness gives an independent covering set. This is the finite two-colour principle of [5].
+
+\sub{Composition of two preorders}
+Let $L=P;Q$. Induct on the number of vertices, starting with the empty set. Choose a minimal mutual class $C$ of $Q$ and put $U=\{x:xPc\text{ for some }c\in C\}$. Every member of $U$ reaches every member of $C$ under $L$. The complement is forward closed under $P$, so the composition restricted there equals the composition of the restrictions. Take a kernel $S$ there by induction.
+
+If every $c\in C$ reaches $S$, then all of $U$ does, since $P;L=L$. Otherwise choose $c\in C$ missing $S$ and add it. No $s\in S$ reaches $c$ via $sPzQc$, since minimality forces $z\in C$ and then $s\in U$. All of $U$ is covered and independence holds. This is the initial-component argument of [6, Theorem~2.2].
+
+\key{Conclusion.} This proves the ordinary part of Theorem~1. On $n\ge1$ labelled colours there are $1+(2^{n-1}-1)+(2^n-2)=3\cdot2^{n-1}-2$ positive patterns, counting one class, unordered splits and ordered splits. Mutual adjacency uniquely recovers the classes.
+
+\pagehead{6}{Dynamic paths and individual deletions}
+\sub{Completing Theorem 1}
+When every turn is allowed, take one vertex from each terminal strongly connected component. These vertices are independent, and every outside vertex reaches one by a simple path. Missing loops fail on a monochromatic triangle. A pair with just one direction missing gives the dynamic example of Section~2 by relabelling.
+
+Suppose neither direction between $B,G$ is allowed, but both loops are. Compatibility now means nonempty intersection of consecutive colour sets. Following [2, Lemma~10] and [1, p.~536], take a shared sink and three triples, indexed modulo three. Put
+\[
+ a_i\ar G b_i,\quad b_i\ar B s,\quad
+ b_i\ar{\{B,G\}} c_i,\quad c_i\ar{\{B,G\}} b_i,\quad
+ c_i\ar B a_{i+1}.
+\]
+Each doubleton is a parallel pair. Both auxiliary vertices reach $s$. From $a_i$ the direct turn to $s$ is blocked. Going through $c_i$ permits the exit to $a_{i+1}$ but returning to $b_i$ repeats a vertex. At $a_{i+1}$ the next turn is blocked. Thus the same candidate triangle gives a contradiction.
+
+For oriented support use a fourth vertex $d_i$ and replace the doubled return to $b_i$ by $c_i\ar B d_i\ar B b_i$. The same argument works. This gives 13 vertices and 21 arcs. Together with Section~2 we obtain dynamic witnesses on at most 13 vertices and 24 arcs, using at most two colours and at most two out-neighbours per vertex. This finishes Theorem~1.
+
+\sub{What changes after a deletion}
+Return to $\dyn(J)$ under $H_3$. Delete any subset of its coloured arcs. In particular we may keep only one colour on $b_i\to c_i$. Write $D$ for the surviving base exits and use the following bits for the surviving local arcs, from least to most significant.
+\begin{center}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+Bit name & $A$ & $B$ & $G$ & $Z$ & $C$ & $D_0$ & $E$\\
+Arc & $ab$ & $bc$ & $bc$ & $bs$ & $ca$ & $cd$ & $db$\\
+Colour & blue & blue & green & green & blue & green & green\\\bottomrule
+\end{tabular}
+\end{center}
+Let $m_i$ be this integer in $[0,127]$. Call $i$ intact when $m_i=127$. Its exits are recorded separately. The \emph{intact core} $J^*$ keeps intact indices and all surviving exits between them. Non-intact indices may equivalently be retained as isolates.
+
+\key{Theorem 6.} Every further subgraph of the damaged host, including the host itself, has a dynamic $H_3$-kernel if and only if $J^*$ has no directed odd cycle.
+
+The proof occupies the next two sections. The distinction between the present host and all further subgraphs is essential.
+
+\pagehead{7}{A local test derived from simple paths}
+Keep all vertices and force $s$ into the selection. Use lowercase $a,b,c,d$ for the selection bits within one block. In Boolean formulas, juxtaposition means conjunction and $+$ means disjunction. A blue arrival at $c_i$ can hit a selected vertex exactly when
+\[
+ t_i=c+C(a+Ab).
+\]
+Indeed, after arrival the only possible continuation is a prefix of $c_i,a_i,b_i$. The green step is forbidden after blue. Returning to $c_i$ repeats a vertex. A path therefore crosses at most once. Let $q_i=\bigvee_{ij\in D}t_j$, with empty disjunction zero. Each exit is blue and may follow either colour. Its suffix lies in a different block, so any legal local prefix to that exit combines with the suffix without repetition.
+
+\sub{Four equations}
+Let $H_x$ say that a positive-length path from $x$ reaches the selection. Suppressing $i$, expansion by first steps gives
+\[
+\begin{aligned}
+ H_a &= A\bigl(b+B(c+G D_0(d+q))\bigr),\\
+ H_b &= Z+(B+G)\bigl(c+Ca+G D_0(d+q)\bigr),\\
+ H_c &= C(a+Ab)+D_0\bigl(d+q+E(b+Z)\bigr),\\
+ H_d &= q+E\bigl(b+Z+(B+G)(c+Ca)\bigr).
+\end{aligned}
+\]
+From $a$, entry at $b$ is blue. Continuing to $c$ requires the blue copy. Continuing on to $d$ requires the green copy on that same step. From $b$, either copy starts a path to $c$, but returning to $b$ is excluded. From $c$ the branch through $a$ can stop at $b$ but cannot go on to $s$ or repeat $c$. The branch through $d,b$ can go to $s$. From $d$ the branch through $b,c$ can reach $a$ but cannot revisit $d$ or $b$. These alternatives exhaust the outgoing arcs.
+
+The local conditions are $x=\neg H_x$ for each selection bit $x$. A selected vertex must miss the selection and an omitted vertex must hit it. The distinct-vertex rule excludes self-hits. Thus a global kernel is exactly a compatible choice of these local selections, together with $s$.
+
+\sub{Finite reduction}
+For each mask and each input $q$, test the 16 selections against the equations and record their possible outputs. This gives the complete table below, checked by Lean reduction and independently by path search.
+\begin{center}
+\begin{tabular}{@{}ccrl@{}}\toprule
+Outputs at $q=0$ & Outputs at $q=1$ & Masks & Interpretation\\\midrule
+$\{1\}$ & $\{1\}$ & 92 & Always one\\
+$\{0\}$ & $\{0\}$ & 28 & Always zero\\
+$\{0,1\}$ & $\{0\}$ & 7 & Zero always possible\\
+$\{1\}$ & $\{0\}$ & 1 & Intact, $t=\neg q$\\\bottomrule
+\end{tabular}
+\end{center}
+Every non-intact block admits an output fixed independently of the input. The local selection realising that output may still depend on the input.
+
+\pagehead{8}{Which subgraphs can fail?}
+\sub{An ordinary kernel lemma}
+\key{Lemma 7 (Richardson [7]).} A finite digraph without a directed odd cycle has an ordinary arc-kernel.
+
+\key{Proof.} There is no odd closed directed walk. Otherwise a shortest such walk would be a cycle, since a repeated vertex splits the walk into two shorter closed walks, one odd. In a nonempty graph we first find a nonempty independent set $S$ whose every out-neighbour sends an arc to $S$. If there is a sink, take it alone.
+
+Otherwise order vertices by the preorder of reachability by even walks, allowing length zero. Choose $r$ in a terminal class and let $S$ consist of all vertices even-reachable from $r$. Each returns to $r$ by an even walk. An arc within $S$ would therefore give an odd closed walk. If $x\in S$ sends an arc to $y$, choose any successor $z$ of $y$. The two steps from $x$ put $z$ in $S$, as required.
+
+Remove $S$ and all vertices sending an arc to $S$. There are no arcs in either direction between $S$ and the remainder. Adjoin $S$ to an inductively obtained kernel of the remainder, using the empty kernel for the empty graph. Removed vertices outside $S$ are absorbed by $S$.\done
+
+\sub{Proof of Theorem 6}
+Suppose $J^*$ has no directed odd cycle. Choose an output for each damaged block that works for either input. Every intact block with an exit to a fixed one must output zero. Set those blocks aside together with the damaged ones. In the remaining induced core take an ordinary kernel by Lemma~7 and set exactly its members to one.
+
+The targets outside the remainder visible from it all emit zero. Thus each remaining block obeys $t_i=\neg q_i$, exactly the ordinary kernel condition. Each forced zero sees a one. In the damaged blocks realise the chosen outputs for the inputs now determined. Section~7 gives a global kernel. Further deletions only shrink the core, so the same proof applies again.
+
+Conversely a directed odd cycle in $J^*$ retains every arc of its full lift. Keep those arcs alone. Its intact equations alternate around the cycle, which is impossible. All remaining isolated vertices are compulsory and do not affect this contradiction.
+
+Both directions so far use spanning arc deletions. For vertex deletions, restore deleted vertices as isolates. Every restored isolate must be added to a kernel and lies on no positive path. Adjoining and removing them are inverse operations on kernels.\done
+
+\key{Corollary 8.} For every odd $n\ge3$, $\dyn(C_n)$ on the directed cycle $C_n$ has $4n+1$ vertices and $8n$ arcs. Every proper subgraph has a kernel. Indeed any missing local arc destroys intactness, and any missing exit breaks the cycle. These lifts are exactly the minimal failures inside the construction, up to compulsory isolates for spanning deletions. The ordinary $F_1$ version follows by deleting both copies of each removed red arc.
+
+\pagehead{9}{Counting and minimum repairs}
+\sub{Existence in the present host}
+A core containing an odd cycle certifies failure somewhere under deletion. The current host may still have a kernel. Take the triangle $0\to1\to2\to0$ with an extra exit $0\to3$ and no exit from 3. Keep the triangle blocks intact. Give block 3 mask 98. At input zero it may emit one, so the remaining outputs $(t_0,t_1,t_2)=(0,0,1)$ work. Mask 111 forces output zero there, leaving the impossible triangle. The same intact core occurs in both hosts.
+
+\sub{Exact multiplicities}
+Let $N_m(q,t)$ be the number of selections of a block of mask $m$ satisfying Section~7 at input $q$ with output $t$. Every kernel has one output vector. Once it is fixed, local choices are independent, so the kernel count is
+\[
+ \sum_{t\in\{0,1\}^I}\ \prod_{i\in I} N_{m_i}\bigl(\bigvee_{ij\in D}t_j,t_i\bigr).
+\]
+An intact block selects just $a$ at input zero and nothing at input one. For a directed cycle of length $n\ge3$ with a single damaged block and all exits present, the other $n-1$ negations force $q=t$ there for odd $n$, and $q=1-t$ for even $n$. Substitution gives the following complete single-arc counts. A deleted exit simply fixes its tail input to zero.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Deleted coloured arc & Odd $n$ & Even $n$\\\midrule
+$ab$, either copy of $bc$, $ca$, $db$ or an exit &1&1\\
+$cd$ &2&2\\
+$bs$ &1&4\\\bottomrule
+\end{tabular}
+\end{center}
+For example, deleting $cd$ permits $\{a\}$ or $\{c\}$. Without $bs$, at $q=0$ the choices $\{a\},\{b\},\{c\}$ emit one and $\{d\}$ emits zero. At $q=1$ only the empty choice works. Removing $s$ everywhere therefore gives $\sum_S 3^{|S|}$ over independent sets of the underlying cycle. This is the trace of $M^n$ for $M=\left(\begin{smallmatrix}1&1\\3&0\end{smallmatrix}\right)$, whose cyclic products forbid consecutive ones and weight each one by three. Hence $L_0=2,L_1=1$ and $L_n=L_{n-1}+3L_{n-2}$ for these traces.
+
+\sub{A connection with directed odd cycle transversal}
+\key{Theorem 9.} For a damaged dynamic lift, the minimum number of coloured arcs whose removal guarantees a kernel in every further subgraph equals the directed odd cycle transversal number of $J^*$ [8], the minimum size of a vertex set meeting every directed odd cycle.
+
+\key{Proof.} For a transversal, delete the single blue $ab$ arc in each chosen block. The remaining core is odd-cycle-free, so Theorem~6 applies. Conversely mark the tail block of each deletion in any successful repair. An odd cycle in the original core avoiding the marks retains its entire lift, a contradiction. Discard marks outside the original core. The two conversions never increase cost.\done
+
+\pagehead{10}{Scope, attribution and verification}
+\sub{Relation to the published statements}
+The 2019 paper [2, Theorems 12 and 15] gives the equivalence and dynamic alternatives. The 2024 paper [1, Theorem 15] gives the ordinary alternative conditional on a negative answer to Problem~17. We credit those results to the authors. We decide the linked cases by the common obstruction in Figure~1. The two-colour $H_3$ itself is positive for ordinary paths. In the dynamic witness the word of bundles $\{B\},\{B,G\},\{G\}$ works because different turns may use different middle arcs.
+
+The strong-clique definition in [1, p.~535] tests distinct vertices. Taken literally, two loopless isolated colours pass the two-singleton partition condition but fail on a monochromatic directed triangle. We require reflexivity explicitly, as in Theorem~19 of the preprint version of [1], and allow one block for a complete pattern. The extension to dynamic equality via parallel pairs already occurs in the closing paragraph of [1]. Our results concern paths with distinct vertices. The distinction from walks already changes the answer on the triangle lift.
+
+\sub{Formal scope}
+Lean 4.26.0 checks the declarations below using its standard library. The repository includes their full types and dependencies. The printed names $a,b,c,d,s$ correspond to the Lean constructors \code{a,w,v,u,s}. In the dynamic files \code{false} is blue and \code{true} is green.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Claim & Selected declarations\\\midrule
+Classifications & \code{ByPaths.classification}, \code{Dynamic.classification}\\
+Obstruction and lift & \code{Simulation.problem17}, \code{Dynamic.negativeH3}, \code{ByPaths.simulation}\\
+Witnesses & \code{ByPaths.boundedWitness}, \code{Fork.shape}, \code{Fork.obstruction}\\
+Local reduction & \code{Deletion.dk\_iff}, \code{Deletion.compareTable}, \code{Deletion.global}\\
+Deletion and parity & \code{Deletion.richardson}, \code{Deletion.critical}, \code{Deletion.exactCriterion}, \code{Deletion.damagedCriterion}\\
+Repair budgets & \code{Repair.budgetIff}\\\bottomrule
+\end{tabularx}
+\end{center}
+The formal deletion statements use spanning arc subrelations. Removing restored isolates, the simultaneous oriented bounds assembled from the templates, and the counting formulas are written deductions. The repair equivalence is checked for every budget. Equality of the minima follows immediately. No optimality of the witness bounds or faster transversal algorithm is asserted.
+
+\sub{Research record}
+zeptjan selected the questions and proposed reasoning from both the target obstruction and the available constructions. ChatGPT developed constructions, proofs, formalisation, tests and exposition, including separate AI review passes. This preprint has not undergone independent human peer review. The accompanying search record describes the limits of the literature check.
+
+\pagehead{A}{Reproduction and references}
+\sub{Reproduce the calculations}
+Run \code{python3 verify.py} from the repository root with Lean 4.26.0 and Python 3.10 or later. Use \code{--sweep} to add the C++17 exhaustive arc check. All compilations use a fresh directory. No precompiled project objects or external proof libraries are needed.
+
+For the triangle inputs, vertex $4i+j$ represents position $j$ in $(a_i,b_i,c_i,d_i)$ with $i=0,1,2$ and $s=12$. In \code{data/A.csv} there are 21 arcs. In \code{data/B.csv} there are 24, with two rows at each doubled step. A subset of rows retains exactly the indicated coloured arcs. The verifier recomputes choices after deletion.
+\begin{center}\small
+\begin{tabularx}{.96\linewidth}{@{}Xrr@{}}\toprule
+Quantity & Ordinary $F_1$ & Dynamic $H_3$\\\midrule
+Legal positive vertex sequences &84&84\\
+Reachable ordered pairs &81&81\\
+Independent sets among 8,192 subsets &30&30\\
+Absorbent sets among 8,192 subsets &4,005&4,005\\
+Kernels &0&0\\
+Proper arc subsets admitting a kernel &2,097,151&16,777,215\\\bottomrule
+\end{tabularx}
+\end{center}
+The finite checks also compare entire kernel families computed directly and by block equations on all 65,536 two-block instances and 3,500 seeded larger instances. These tests complement the general proofs.
+
+\sub{References}
+{\small\raggedright\setlength{\parskip}{5pt}
+[1] G. Benítez-Bobadilla, H. Galeana-Sánchez and C. Hernández-Cruz. Panchromatic patterns by paths. \emph{Discussiones Mathematicae Graph Theory} 44 (2024), 519--537. \doi{10.7151/dmgt.2459}. Preprint \href{https://arxiv.org/abs/1903.10031v1}{arXiv:1903.10031v1}.
+
+[2] G. Benítez-Bobadilla, H. Galeana-Sánchez and C. Hernández-Cruz. Characterization of color patterns by dynamic $H$-paths. \emph{Discrete Applied Mathematics} 267 (2019), 41--51. \doi{10.1016/j.dam.2019.04.020}.
+
+[3] P. Arpin and V. Linek. Reachability problems in edge-colored digraphs. \emph{Discrete Mathematics} 307 (2007), 2276--2289. \doi{10.1016/j.disc.2006.09.042}. Example as reproduced in [4].
+
+[4] H. Galeana-Sánchez and C. Hernández-Cruz. A dichotomy for the kernel by $H$-walks problem in digraphs. \href{https://arxiv.org/abs/1605.09589v1}{arXiv:1605.09589v1} (2016), Fig.~3 and Theorem~11.
+
+[5] B. Sands, N. Sauer and R. Woodrow. On monochromatic paths in edge-coloured digraphs. \emph{Journal of Combinatorial Theory B} 33 (1982), 271--275. \doi{10.1016/0095-8956(82)90047-8}.
+
+[6] G. Benítez-Bobadilla and H. Galeana-Sánchez. Kernels by paths with a generalized concatenation. \emph{Theoretical Computer Science} 1086 (2026). \doi{10.1016/j.tcs.2026.116247}.
+
+[7] M. Richardson. Solutions of irreflexive relations. \emph{Annals of Mathematics} 58 (1953), 573--590. \doi{10.2307/1969755}.
+
+[8] D. Lokshtanov, M. S. Ramanujan, S. Saurabh and M. Zehavi. Parameterized complexity and approximability of Directed Odd Cycle Transversal. \emph{SODA} (2020), 2181--2200. \doi{10.1137/1.9781611975994.134}.
+}
+\end{document}

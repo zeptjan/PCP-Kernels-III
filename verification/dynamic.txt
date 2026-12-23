@@ -1,0 +1,5 @@
+F1 vertices 13 arcs 21 paths 84 pairs 81 subsets 8192 independent 30 absorbent 4005 kernels []
+H3 vertices 13 arcs 24 paths 84 pairs 81 subsets 8192 independent 30 absorbent 4005 kernels []
+All positive-length path vertex sequences match.
+H1 vertices 10 arcs 21 paths 27 pairs 27 subsets 1024 independent 40 absorbent 427 kernels []
+MissingLoop vertices 3 arcs 3 paths 3 pairs 3 subsets 8 independent 4 absorbent 4 kernels []

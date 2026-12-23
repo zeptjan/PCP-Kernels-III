@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},pt/.style={draw=ink,circle,minimum size=7.5mm,fill=white},edge/.style={->,line width=1.1pt}]
+\node[pt](x) at (-2,0){$x$};\node[pt](y) at (2,0){$y$};\node[pt](z) at (0,1.18){$z$};
+\node[pt](p) at (-2,2.42){$p$};\node[pt](r) at (2,2.42){$r$};
+\node[pt](q) at (4,-1.65){$q$};\node[pt](t) at (-4,-1.65){$t$};
+\draw[edge,R](x) -- node[below]{$R$} (y);
+\draw[edge,R](y) -- node[below left,pos=.43]{$R$} (z);
+\draw[edge,R](z) -- node[below right,pos=.57]{$R$} (x);
+\draw[edge,B](x) -- node[left]{$B$}(p);
+\draw[edge,G](p) -- node[above]{$G$}(r);
+\draw[edge,B](r) -- node[right]{$B$}(y);
+\draw[edge,B](r) -- node[above left]{$B$}(z);
+\draw[edge,G](y) to[out=7,in=90] node[pos=.72,right]{$G$}(q);
+\draw[edge,B](q) -- node[below]{$B$}(t);
+\draw[edge,G](t) to[out=90,in=180] node[left]{$G$}(x);
+\end{tikzpicture}
