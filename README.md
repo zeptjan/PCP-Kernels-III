@@ -36,10 +36,14 @@ For a hand check start with Figures 1 and 2. For the formal definitions see [Mod
 
 ## Manuscript and provenance
 
-The [LaTeX source](paper/Paper-III.tex) uses TikZ. Run `pdflatex Paper-III.tex` twice from the paper directory, keeping fork.tex alongside it. [SHA256SUMS](SHA256SUMS) covers all other release files. The [MIT licence](LICENSE-MIT) accompanies the code.
+The [LaTeX source](paper/Paper-III.tex) uses TikZ. Run `pdflatex Paper-III.tex` twice from the paper directory, keeping fork.tex alongside it. [SHA256SUMS](SHA256SUMS) covers all other release files.
 
 zeptjan chose the research questions and proposed the two-direction strategy. ChatGPT developed constructions, mathematical arguments, formal proofs, programs and exposition. Separate AI review passes tested the results. The article records which conclusions use written arguments. This preprint awaits independent human review. The search record makes no priority claim.
 
 Earlier work in this series includes [Paper I](https://github.com/zeptjan/PCP-Kernels) and [Paper II](https://github.com/zeptjan/PCP-Kernels-II-Transformations).
 
 [Questions for independent reviewers](docs/REVIEW.md) focus on the translation of the two path rules, the new constructions and the scope of the deletion criterion.
+
+## Licences
+
+Copyright © 2026 zeptjan. The original manuscript, figures and LaTeX sources in [paper/](paper/) are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0). Credit zeptjan, link to the [licence](https://creativecommons.org/licenses/by/4.0/) and indicate any changes. The original Lean, Python and C++ code is covered by the [MIT licence](LICENSE-MIT). Third-party material retains its own terms.
